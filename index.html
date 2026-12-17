@@ -46,7 +46,7 @@ button:disabled{ cursor:default; }
 .wrap{ max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh; }
 .view{ display:none; padding:0 var(--gutter) calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
 .view.active{ display:block; }
-#v-log{ padding-bottom:calc(var(--tab-h) + var(--save-h) + 48px + env(safe-area-inset-bottom)); }
+#v-log{ padding-bottom:calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
 .t-large{ font-size:34px; line-height:41px; font-weight:700; letter-spacing:.011em; }
 .t-title3{ font-size:20px; line-height:25px; font-weight:600; letter-spacing:-.022em; }
 .t-headline{ font-size:17px; line-height:22px; font-weight:600; letter-spacing:-.025em; }
@@ -98,24 +98,33 @@ select{ padding-right:36px; background-repeat:no-repeat; background-position:rig
 .navbar-action{ position:absolute; right:4px; top:0; }
 body.scrolled .navbar{ background:var(--mat-bar); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur); }
 body.scrolled .navbar::after, body.scrolled .navbar-title{ opacity:1; }
-.large-title-wrap{ padding:2px var(--gutter) 10px; }
+.large-title-wrap{ padding:4px var(--gutter) 16px; }
 .large-title-wrap h1{ margin:0; }
+.title-row{ display:flex; align-items:center; gap:12px; }
+.title-logo{ flex:none; width:46px; height:46px; border-radius:13px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(145deg,#FF5E7E 0%,#FF375F 45%,#E0244A 100%);
+  box-shadow:0 6px 18px rgba(255,55,95,.30), inset 0 1px 0 rgba(255,255,255,.28); }
+.title-logo svg{ width:26px; height:26px; }
+.title-text{ min-width:0; }
+.page-title{ font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI Variable Display",system-ui,sans-serif;
+  font-size:27px; line-height:31px; font-weight:700; letter-spacing:-.028em; font-feature-settings:"ss01","cv11";
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; -webkit-font-smoothing:antialiased; }
+.page-sub{ margin:1px 0 0; min-height:18px; font-size:14px; line-height:18px; font-weight:500; color:var(--label-2); letter-spacing:-.006em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.page-sub b{ color:var(--accent); font-weight:600; }
 nav{ position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--mat-bar); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur); padding-bottom:env(safe-area-inset-bottom); }
 nav::before{ content:""; position:absolute; top:0; left:0; right:0; height:.5px; background:var(--separator); }
-body.tab-log nav::before{ display:none; }
 nav .inner{ max-width:480px; margin:0 auto; display:flex; height:var(--tab-h); }
 nav button{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:none; border:0; padding:4px 0 0; color:var(--label-3); font-size:10px; line-height:12px; font-weight:500; letter-spacing:.01em; }
 nav button svg{ width:26px; height:26px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 nav button[data-on="1"]{ color:var(--accent); }
 nav button[data-on="1"] svg{ stroke-width:2.3; }
 nav button:not(:disabled):active{ transform:none; opacity:.6; }
-.savebar{ position:fixed; left:0; right:0; z-index:49; bottom:calc(var(--tab-h) + env(safe-area-inset-bottom)); padding:10px 0;
-  background:var(--mat-bar); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur); }
-.savebar::before{ content:""; position:absolute; top:0; left:0; right:0; height:.5px; background:var(--separator); }
-.savebar .inner{ max-width:480px; margin:0 auto; padding:0 var(--gutter); }
+.savebar{ margin:var(--s2) 0 0; }
+#v-log:has(.welcome) .savebar{ display:none; }
 .save{ min-height:var(--save-h); border-radius:var(--r-md); font-size:17px; font-weight:600; letter-spacing:-.025em; }
 .save:disabled{ background:var(--fill-2); color:var(--label-3); }
-.toast{ position:fixed; left:50%; z-index:99; bottom:calc(var(--tab-h) + var(--save-h) + 36px + env(safe-area-inset-bottom));
+.toast{ position:fixed; left:50%; z-index:99; bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom));
   transform:translate(-50%,16px); opacity:0; pointer-events:none; display:flex; align-items:center; gap:10px;
   max-width:calc(100% - 32px); min-height:44px; padding:10px 18px 10px 14px; white-space:nowrap;
   background:var(--mat-thick); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur);
@@ -124,7 +133,6 @@ nav button:not(:disabled):active{ transform:none; opacity:.6; }
 .toast.show{ transform:translate(-50%,0); opacity:1; transition-timing-function:var(--ease-out); }
 .toast.has-action{ padding:6px 6px 6px 18px; }
 .toast .toast-icon{ width:20px; height:20px; color:var(--green); flex-shrink:0; }
-body:not(.tab-log) .toast{ bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom)); }
 .warnbar{ margin:0 var(--gutter) var(--s3); padding:12px 14px; border-radius:var(--r-md); background:rgba(255,159,10,.14); color:#FFD60A; font-size:13px; line-height:18px; }
 
 /* ── log ── */
@@ -164,21 +172,27 @@ input#dt.date-pill{ position:relative; text-align:left; width:auto!important; mi
 .lasthint-sets{ display:flex; flex-wrap:wrap; gap:6px; }
 .lasthint-pill{ font-family:var(--font-rounded); font-variant-numeric:tabular-nums; font-size:13px; line-height:18px; color:var(--label-2); background:var(--fill-3); padding:2px 8px; border-radius:var(--r-xs); }
 .lasthint-note{ font-size:13px; line-height:18px; color:var(--label-2); font-style:italic; }
-.sethead,.setrow{ display:grid; grid-template-columns:32px 1fr 1fr 36px; gap:8px; align-items:center; }
-.sethead{ font-size:12px; line-height:16px; color:var(--label-2); margin-bottom:6px; }
-.sethead div{ text-align:center; }
-.setrow{ margin-bottom:8px; }
+.setgrid{ margin-top:2px; }
+.setrow{ position:relative; display:grid; grid-template-columns:28px 1fr 1fr 36px; gap:6px; align-items:center; min-height:48px; }
+.setrow + .setrow::before{ content:""; position:absolute; top:0; left:34px; right:36px; height:.5px; background:var(--separator); }
 .setrow.is-new{ animation:row-in var(--dur-base) var(--ease-out) both; }
 @keyframes row-in{ from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
-.setno{ font-family:var(--font-rounded); font-variant-numeric:tabular-nums; font-weight:600; font-size:15px; color:var(--label-2); text-align:center; }
-input.num{ font-family:var(--font-rounded); font-variant-numeric:tabular-nums; text-align:center; font-size:17px; font-weight:600; padding:10px 6px; background:var(--fill-3); }
-input.num::placeholder{ color:var(--label-3); font-weight:500; }
-input.num:not(:placeholder-shown){ background:var(--bg-elevated-2); }
+.setno{ position:relative; width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
+  font-family:var(--font-rounded); font-variant-numeric:tabular-nums; font-weight:600; font-size:15px; color:var(--label-3);
+  transition:background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.numwrap{ display:flex; align-items:baseline; justify-content:center; gap:4px; height:40px; padding:0 8px; border-radius:10px; background:transparent; cursor:text;
+  transition:background-color var(--dur-fast) var(--ease-out); }
+.numwrap:focus-within{ background:var(--fill-3); }
+.numwrap input.num{ flex:0 1 auto; width:4.2ch; min-width:0; height:40px; min-height:0; padding:0; background:transparent!important; box-shadow:none!important; border-radius:0;
+  font-family:var(--font-rounded); font-variant-numeric:tabular-nums; text-align:right; font-size:19px; line-height:40px; font-weight:600; letter-spacing:-.01em; color:var(--label); }
+.numwrap input.num[data-f="reps"]{ width:2.6ch; }
+.numwrap input.num::placeholder{ color:var(--label-3); font-weight:500; }
+.numwrap .unit{ font-size:13px; line-height:16px; font-weight:500; color:var(--label-3); }
 .xbtn{ position:relative; width:36px; height:36px; border:0; border-radius:var(--r-pill); padding:0; background:transparent; color:var(--label-3); display:inline-flex; align-items:center; justify-content:center; }
 .xbtn::after{ content:""; position:absolute; inset:-4px; }
 .xbtn svg{ width:22px; height:22px; }
 .xbtn:active{ color:var(--red); }
-.set-actions{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 0; }
+.set-actions{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
 .notewrap{ margin-top:8px; }
 .notewrap input{ background:transparent; padding:8px 4px; margin-left:-4px; min-height:36px; font-size:15px; line-height:20px; color:var(--label-2); }
 .notewrap input:focus{ background:var(--fill-3); color:var(--label); box-shadow:none; }
@@ -192,6 +206,18 @@ input.num:not(:placeholder-shown){ background:var(--bg-elevated-2); }
 .empty .empty-icon{ width:44px; height:44px; color:var(--label-3); margin:0 auto 12px; display:block; }
 .empty b{ display:block; color:var(--label); font-size:20px; line-height:25px; font-weight:600; letter-spacing:-.022em; margin-bottom:6px; }
 .empty .btn{ margin-top:16px; }
+.welcome{ text-align:center; padding:28px 8px 8px; }
+.logo-mark{ width:76px; height:76px; margin:0 auto; border-radius:20px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(145deg,#FF5E7E 0%,#FF375F 45%,#E0244A 100%);
+  box-shadow:0 10px 30px rgba(255,55,95,.35), inset 0 1px 0 rgba(255,255,255,.28); animation:logoIn .6s var(--ease-out) both; }
+.logo-mark svg{ width:42px; height:42px; }
+.logo-word{ margin-top:12px; font-size:12px; line-height:16px; font-weight:700; letter-spacing:.24em; color:var(--label-2); }
+.welcome-greet{ margin-top:26px; font-size:15px; line-height:20px; color:var(--accent); font-weight:600; }
+.welcome-q{ margin:6px auto 0; max-width:300px; font-size:26px; line-height:32px; font-weight:700; letter-spacing:-.02em; color:var(--label); text-wrap:balance; }
+.welcome-q2{ margin:8px auto 0; max-width:280px; font-size:16px; line-height:22px; color:var(--label-2); text-wrap:balance; }
+.welcome-hint{ margin:28px 0 0; font-size:13px; line-height:18px; color:var(--label-3); }
+@keyframes logoIn{ from{ opacity:0; transform:scale(.85); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .logo-mark{ animation:none; } }
 .editbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 var(--s3); padding:8px 8px 8px 14px; border-radius:var(--r-md);
   background:rgba(10,132,255,.14); color:#64B5FF; font-size:15px; line-height:20px; font-weight:500; }
 .menu-anchor{ position:relative; }
@@ -215,8 +241,8 @@ input.num:not(:placeholder-shown){ background:var(--bg-elevated-2); }
 .hcard{ position:relative; }
 .hcard + .hcard::before{ content:""; position:absolute; top:0; left:38px; right:0; height:.5px; background:var(--separator); z-index:1; }
 .hhead{ display:flex; align-items:center; gap:12px; padding:12px 12px 12px 16px; min-height:60px; cursor:pointer; transition:background-color var(--dur-fast); }
-.hhead:active{ background:var(--bg-elevated-2); }
 .hdot{ width:10px; height:10px; border-radius:50%; background:var(--day); flex-shrink:0; align-self:flex-start; margin-top:6px; }
+.hhead:active{ background:var(--bg-elevated-2); }
 .hleft{ flex:1; min-width:0; }
 .hdate{ font-size:17px; line-height:22px; font-weight:600; }
 .hsub{ font-size:15px; line-height:20px; color:var(--label-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -281,8 +307,8 @@ input.num:not(:placeholder-shown){ background:var(--bg-elevated-2); }
 .kpis{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
 .kpi .l{ order:-1; display:flex; align-items:center; gap:5px; color:var(--c,var(--label-2))!important; font-weight:600; }
 .kpi .l svg{ width:15px; height:15px; flex:none; }
-.sec-title{ margin:var(--s8) 4px var(--s2); font-size:22px; line-height:28px; font-weight:700; letter-spacing:-.017em; color:var(--label); }
-.hcard{ background:var(--bg-elevated); border-radius:var(--r-lg); padding:14px 16px 16px; margin-top:var(--s3); }
+.sec-title{ margin:28px 4px 10px; font-size:22px; line-height:28px; font-weight:700; letter-spacing:-.017em; color:var(--label); }
+.tcard{ background:var(--bg-elevated); border-radius:var(--r-lg); padding:14px 16px 16px; margin-top:var(--s3); }
 .hc-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
 .hc-title{ display:inline-flex; align-items:center; gap:6px; color:var(--c); font-size:15px; line-height:20px; font-weight:600; letter-spacing:-.01em; }
 .hc-title svg{ width:17px; height:17px; flex:none; }
@@ -378,7 +404,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 .srow:not(:disabled):active{ transform:none; background:var(--bg-elevated-3); }
 .srow.destructive{ color:var(--red); }
 .srow-detail{ color:var(--label-3); font-size:15px; }
-.stats-link{ margin-top:var(--s8); background:var(--bg-elevated); }
+.stats-link{ margin-top:28px; background:var(--bg-elevated); }
 .action-sheet .sheet-panel{ max-width:460px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom)); border-radius:var(--r-xl); padding-bottom:0; }
 .as-body{ text-align:center; padding:8px 20px 16px; }
 .as-body h2{ margin:0 0 4px; }
@@ -403,7 +429,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 }
 @media (prefers-contrast: more){
   :root{ --label-2:rgba(235,235,245,.80); --label-3:rgba(235,235,245,.55); --separator:rgba(140,140,145,.9); --fill-3:rgba(118,118,128,.32); }
-  .card,.kpi,.panel,.hgroup,.daysgroup,.sgroup{ box-shadow:inset 0 0 0 1px var(--separator-opaque); }
+  .card,.kpi,.panel,.tcard,.hgroup,.daysgroup,.sgroup{ box-shadow:inset 0 0 0 1px var(--separator-opaque); }
 }
 </style>
 </head>
@@ -417,7 +443,10 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
       </button>
     </div>
   </header>
-  <div class="large-title-wrap"><h1 class="t-large" id="hdrsub">Log</h1></div>
+  <div class="large-title-wrap"><div class="title-row">
+    <div class="title-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div>
+    <div class="title-text"><h1 class="page-title" id="hdrsub">Log Workout</h1><p class="page-sub" id="pageSub"></p></div>
+  </div></div>
   <div id="warn" class="warnbar" style="display:none"></div>
 
   <section id="v-log" class="view active">
@@ -427,6 +456,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
     <div class="chips" id="chips" role="radiogroup" aria-labelledby="chipsLabel"></div>
     <div id="logSummary" class="log-summary" style="display:none" aria-live="polite"></div>
     <div class="exs" id="exs"></div>
+    <div class="savebar" id="savebar"><button class="save btn btn-filled btn-block" id="saveBtn" disabled>Save Session</button></div>
   </section>
 
   <section id="v-hist" class="view"><div id="histlist"></div></section>
@@ -440,12 +470,12 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
     <div class="kpis" id="kpis"></div>
 
     <h2 class="sec-title">Activity</h2>
-    <div class="hcard" id="cardWeekly" style="--c:var(--orange)"></div>
-    <div class="hcard" id="cardHeat" style="--c:var(--pink)"></div>
-    <div class="hcard" id="cardVol" style="--c:var(--purple)"></div>
+    <div class="tcard" id="cardWeekly" style="--c:var(--orange)"></div>
+    <div class="tcard" id="cardHeat" style="--c:var(--pink)"></div>
+    <div class="tcard" id="cardVol" style="--c:var(--purple)"></div>
 
     <h2 class="sec-title">Strength</h2>
-    <div class="hcard" style="--c:var(--pink)">
+    <div class="tcard" style="--c:var(--pink)">
       <div class="hc-head"><span class="hc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg> Progression</span><span class="hc-meta">Best set per day</span></div>
       <div class="prog-ctl">
         <label class="visually-hidden" for="progEx">Exercise</label>
@@ -459,21 +489,20 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
       <svg class="chart" id="progChart" viewBox="0 0 340 190" preserveAspectRatio="none" role="img" aria-label="Progression chart"></svg>
       <p class="note-small" id="progFoot"></p>
     </div>
-    <div class="hcard" id="cardPR" style="--c:var(--yellow)"></div>
+    <div class="tcard" id="cardPR" style="--c:var(--yellow)"></div>
 
     <h2 class="sec-title">Breakdown</h2>
-    <div class="hcard" style="--c:var(--teal)">
+    <div class="tcard" style="--c:var(--teal)">
       <div class="hc-head"><span class="hc-title"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3.05A9 9 0 1 0 20.95 13H11z"/><path d="M13 2.05V11h8.95A9 9 0 0 0 13 2.05z" opacity=".55"/></svg> Sessions by Type</span><span class="hc-meta">All time</span></div>
       <div id="byType"></div>
     </div>
-    <div class="hcard" id="cardMonth" style="--c:var(--indigo)"></div>
+    <div class="tcard" id="cardMonth" style="--c:var(--indigo)"></div>
     <div class="sgroup stats-link">
       <button type="button" class="srow" id="statsDataLink">Data &amp; Backup <span class="srow-detail">›</span></button>
     </div>
   </section>
 </div>
 
-<div class="savebar" id="savebar"><div class="inner"><button class="save btn btn-filled btn-block" id="saveBtn" disabled>Save Session</button></div></div>
 
 <nav aria-label="Sections"><div class="inner">
   <button data-tab="log" data-on="1" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></svg><span>Log</span></button>
@@ -583,7 +612,6 @@ const ICON_MINUS='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke
 const ICON_PLUS='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const ICON_TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 const ICON_CHEV='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-const ICON_EMPTY_LOG='<svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></svg>';
 const hasVal=v=>v!==""&&v!=null;
 const setFilled=s=>hasVal(s.w)||hasVal(s.reps);
 const moveItem=(arr,from,to)=>{if(to<0||to>=arr.length||from===to)return false;const [x]=arr.splice(from,1);arr.splice(to,0,x);return true;};
@@ -789,7 +817,33 @@ function renderChips(){
   const sel=box.querySelector('.chip[data-on="1"]');
   if(sel){ const left=sel.offsetLeft-box.offsetLeft-16; if(left<box.scrollLeft||sel.offsetLeft+sel.offsetWidth>box.scrollLeft+box.clientWidth) box.scrollTo({left:Math.max(0,left),behavior:prefersReducedMotion()?"auto":"smooth"}); }
 }
-function setTitle(t){ $("#hdrsub").textContent=t; $("#navTitle").textContent=t; }
+function setTitle(t){ $("#hdrsub").textContent=t; $("#navTitle").textContent=t; refreshSub(); }
+function refreshSub(){
+  const el=$("#pageSub"); if(!el)return;
+  const S=state.sessions||[], W=S.filter(x=>x.type&&x.type!=="Rest Day");
+  const pl=n=>n===1?"":"s";
+  let sub="";
+  if(activeTab==="log"){
+    if(state.draft&&state.draft.editingId){ sub=`Editing ${fmtShort(state.draft.date)} · saving replaces the original`; }
+    else {
+      const d=new Date(); const wd=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
+      const k=(d.getDay()+6)%7, ws=new Date(d.getFullYear(),d.getMonth(),d.getDate()-k);
+      const from=ws.getFullYear()+"-"+String(ws.getMonth()+1).padStart(2,"0")+"-"+String(ws.getDate()).padStart(2,"0");
+      const n=W.filter(x=>x.date>=from&&x.date<=todayISO()).length;
+      sub=`${wd} · ${n?`<b>${n}</b> workout${pl(n)} this week`:"no workouts yet this week"}`;
+    }
+  } else if(activeTab==="hist"){
+    const first=S.length?S.reduce((m,x)=>x.date<m?x.date:m,S[0].date):null;
+    sub=S.length?`${S.length} session${pl(S.length)} since ${new Date(...first.split("-").map((v,i)=>i===1?v-1:+v)).toLocaleDateString(undefined,{month:"short",year:"numeric"})}`:"Your saved sessions appear here";
+  } else if(activeTab==="days"){
+    const P=state.plans||[], ex=P.reduce((n,p)=>n+(p.exercises||[]).length,0);
+    sub=`${P.length} day${pl(P.length)} · ${ex} exercise${pl(ex)} in your split`;
+  } else if(activeTab==="stats"){
+    const t=W.reduce((n,x)=>n+volume(x),0)/1000;
+    sub=W.length?`${W.length} workout${pl(W.length)} · ${t.toFixed(1)} t lifted all time`:"Trends appear once you log a workout";
+  }
+  el.innerHTML=sub;
+}
 function updateEditUI(){
   const editing=!!state.draft.editingId;
   $("#saveBtn").textContent=editing?"Update Session":"Save Session";
@@ -798,7 +852,7 @@ function updateEditUI(){
     bar.innerHTML=`<div class="editbar-inner" role="status"><span>Editing ${fmtDate(state.draft.date)}</span><button type="button" class="btn btn-sm btn-gray" id="cancelEdit">Cancel</button></div>`;
     $("#cancelEdit").onclick=()=>{ state.draft=newDraft(); $("#dt").value=state.draft.date; renderChips(); renderExs(); updateEditUI(); syncSave(); switchTab("hist"); };
   } else { bar.style.display="none"; bar.innerHTML=""; }
-  if(activeTab==="log")setTitle(editing?"Edit Session":"Log");
+  if(activeTab==="log")setTitle(editing?"Edit Session":"Log Workout");
 }
 function editSession(id){
   const s=state.sessions.find(x=>x.id===id); if(!s)return;
@@ -846,10 +900,43 @@ function bindAddEx(){
     state.draft.exercises.push({name:v,target:"",sets:[blankSet(),blankSet(),blankSet()],note:""}); renderExs(); syncSave(); };
   ni.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); ab.click(); } };
 }
+const MOTIVATION=[
+  ["Show up today.","The plan only works if you do."],
+  ["One more rep than last time.","That's how strength is built."],
+  ["Small plates add up.","Progress hides in the 2.5 kg jumps."],
+  ["Consistency beats intensity.","A good week beats a great day."],
+  ["The bar doesn't care about excuses.","Neither should you."],
+  ["Earn the soreness.","Tomorrow you'll thank today."],
+  ["Lift, log, repeat.","Every set you write down is proof."],
+  ["Strong is a habit.","Build it one session at a time."],
+  ["Start light, finish proud.","Warm up, then go to work."],
+  ["Your only competition is last week.","Beat it by a little."],
+  ["Discipline outlasts motivation.","Walk in even when you don't feel like it."],
+  ["Heavy days build character.","Light days build longevity."],
+  ["Don't count the days.","Make the days count."],
+  ["Focus on form.","The weight will follow."],
+  ["Rest is part of the plan.","Recover hard, train harder."],
+  ["Hard work compounds.","Today's effort is next month's PR."]
+];
+function welcomeHTML(){
+  const now=new Date(), day=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+  const [q,q2]=MOTIVATION[day%MOTIVATION.length];
+  const h=now.getHours(), greet=h<5?"Late session":h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+  const W=(state.sessions||[]).filter(x=>x.type&&x.type!=="Rest Day").sort((a,b)=>a.date<b.date?1:-1);
+  const ago=iso=>{ if(!iso)return ""; const d=relDays(iso,todayISO()); return d==="same day"?"today":d==="1d ago"?"yesterday":d.replace("d ago"," days ago"); };
+  return `<div class="welcome">
+    <div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div>
+    <div class="logo-word">IRON LOG</div>
+    <div class="welcome-greet">${greet}</div>
+    <h2 class="welcome-q">${q}</h2>
+    <p class="welcome-q2">${q2}</p>
+    <p class="welcome-hint">${W.length?`Last workout: ${escapeHtml(W[0].type)}, ${ago(W[0].date)}<br>`:""}Or pick any day above.</p>
+  </div>`;
+}
 function renderExs(){
   const box=$("#exs");
   updateSummary();
-  if(!state.draft.type){ box.innerHTML=`<div class="empty">${ICON_EMPTY_LOG}<b>Choose a workout</b>Pick a day above and its exercises appear here, ready to fill in.</div>`; return; }
+  if(!state.draft.type){ box.innerHTML=welcomeHTML(); return; }
   if(state.draft.type==="Rest Day" && !state.draft.exercises.length){
     box.innerHTML=`<div class="empty"><b>Rest and recover</b>Tap Save Session to log your rest day, or add some mobility work below.</div>`+addexHTML("Add mobility or cardio (optional)");
     bindAddEx(); return;
@@ -879,11 +966,10 @@ function renderExs(){
       </div>
       <div id="lh-${i}">${renderLastHintHTML(ex,i)}</div>
       <div class="setgrid">
-        <div class="sethead" aria-hidden="true"><div>Set</div><div>kg</div><div>Reps</div><div></div></div>
         ${ex.sets.map((s,j)=>`<div class="setrow${justAdded&&justAdded.i===i&&justAdded.j===j?" is-new":""}">
-          <div class="setno">${j+1}</div>
-          <input class="num" inputmode="decimal" value="${s.w}" data-i="${i}" data-j="${j}" data-f="w" placeholder="${ph(j,"w")}" aria-label="Set ${j+1} weight in kilograms">
-          <input class="num" inputmode="numeric" value="${s.reps}" data-i="${i}" data-j="${j}" data-f="reps" placeholder="${ph(j,"reps")}" aria-label="Set ${j+1} reps">
+          <div class="setno" aria-hidden="true">${j+1}</div>
+          <label class="numwrap"><input class="num" inputmode="decimal" value="${s.w}" data-i="${i}" data-j="${j}" data-f="w" placeholder="${ph(j,"w")}" aria-label="Set ${j+1} weight in kilograms"><span class="unit">kg</span></label>
+          <label class="numwrap"><input class="num" inputmode="numeric" value="${s.reps}" data-i="${i}" data-j="${j}" data-f="reps" placeholder="${ph(j,"reps")}" aria-label="Set ${j+1} reps"><span class="unit">reps</span></label>
           <button type="button" class="xbtn" data-rmset="${i}:${j}" aria-label="Delete set ${j+1}">${ICON_MINUS}</button>
         </div>`).join("")}
         <div class="set-actions">
@@ -956,7 +1042,7 @@ function saveSession(){
 }
 
 // ================= History =================
-function renderHistory(){
+function renderHistory(){ refreshSub();
   const box=$("#histlist");
   const arr=[...state.sessions].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   if(!arr.length){ box.innerHTML=`<div class="empty"><svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>No sessions yet</b>Workouts you save show up here, newest first.<br><button type="button" class="btn btn-tinted" onclick="switchTab('log')">Log a Workout</button></div>`; return; }
@@ -1212,6 +1298,7 @@ function renderMonthCard(){
   bindBars(card);
 }
 function renderStats(){
+  refreshSub();
   const S=state.sessions;
   const totalVol=S.reduce((n,s)=>n+volume(s),0);
   const totalSets=S.reduce((n,s)=>n+(s.exercises||[]).reduce((m,e)=>m+(e.sets||[]).length,0),0);
@@ -1299,7 +1386,7 @@ async function cloudPull(){
 
 // ================= Days =================
 function savePlans(){ store.set(PLANS_KEY,state.plans); }
-function renderDays(){
+function renderDays(){ refreshSub();
   const box=$("#dayslist"); if(!box)return;
   const pLen=state.plans.length;
   box.innerHTML=`<div class="daysgroup">`+state.plans.map((p,pi)=>{
@@ -1377,7 +1464,7 @@ function switchTab(t){ activeTab=t;
   $("#savebar").style.display=t==="log"?"block":"none";
   document.body.classList.toggle("tab-log",t==="log");
   document.querySelectorAll("nav button").forEach(b=>{ const on=b.dataset.tab===t; b.dataset.on=on?"1":"0"; if(on)b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
-  const TITLES={log:"Log",hist:"History",days:"Days",stats:"Stats"};
+  const TITLES={log:"Log Workout",hist:"History",days:"Training Split",stats:"Summary"};
   setTitle(t==="log"&&state.draft&&state.draft.editingId?"Edit Session":TITLES[t]);
   closeMenus(false);
   if(t==="hist")renderHistory(); if(t==="stats")renderStats(); if(t==="days")renderDays(); window.scrollTo(0,0);
