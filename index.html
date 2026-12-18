@@ -8,8 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Iron Log">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Iron Log","short_name":"Iron Log","start_url":".","display":"standalone","background_color":"%23000000","theme_color":"%23000000"}'>
-<link rel="apple-touch-icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="%230E1116"/><g stroke="%232A9D8F" stroke-width="14" stroke-linecap="round"><path d="M40 90h100"/><path d="M40 66v48M56 74v32M124 74v32M140 66v48"/></g></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 :root{
   color-scheme: dark;
@@ -32,9 +33,13 @@
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-html,body{ margin:0; padding:0; }
+html,body{ margin:0; padding:0; height:100%; }
+/* App shell: the document never scrolls; .scroller does. Avoids iOS home-screen (standalone) bugs where
+   position:fixed bars render mid-screen and stop taking taps after launch or keyboard dismissal. */
+html{ overflow:hidden; overscroll-behavior:none; }
 body{ background:var(--bg); color:var(--label); font-family:var(--font); font-size:17px; line-height:22px; letter-spacing:-.025em;
-  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; font-optical-sizing:auto; overflow-x:hidden; }
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; font-optical-sizing:auto;
+  display:flex; flex-direction:column; overflow:hidden; overscroll-behavior:none; }
 button,input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
 button{ cursor:pointer; }
 button,input,select,textarea,[data-open]{ touch-action:manipulation; }
@@ -43,10 +48,11 @@ button,input,select,textarea,[data-open]{ touch-action:manipulation; }
 button:not(:disabled){ transition:transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out); }
 button:not(:disabled):active{ transform:scale(.97); transition-duration:var(--dur-press); }
 button:disabled{ cursor:default; }
-.wrap{ max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh; }
-.view{ display:none; padding:0 var(--gutter) calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
+.scroller{ position:relative; flex:1 1 auto; min-height:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; }
+.scroller.locked{ overflow:hidden; }
+.wrap{ max-width:480px; margin:0 auto; }
+.view{ display:none; padding:0 var(--gutter) 32px; }
 .view.active{ display:block; }
-#v-log{ padding-bottom:calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
 .t-large{ font-size:34px; line-height:41px; font-weight:700; letter-spacing:.011em; }
 .t-title3{ font-size:20px; line-height:25px; font-weight:600; letter-spacing:-.022em; }
 .t-headline{ font-size:17px; line-height:22px; font-weight:600; letter-spacing:-.025em; }
@@ -91,16 +97,17 @@ select{ padding-right:36px; background-repeat:no-repeat; background-position:rig
 .group-footer{ margin:6px 16px 0; font-size:13px; line-height:18px; color:var(--label-2); }
 
 /* ── chrome ── */
-.navbar{ position:sticky; top:0; z-index:45; padding-top:env(safe-area-inset-top); background:transparent; transition:background-color var(--dur-fast) linear; }
+.navbar{ position:sticky; top:0; z-index:45; padding-top:calc(max(env(safe-area-inset-top), 8px) + 6px); background:transparent; transition:background-color var(--dur-fast) linear; }
 .navbar::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:.5px; background:var(--separator); opacity:0; transition:opacity var(--dur-fast) linear; }
 .navbar-inner{ height:var(--nav-h); display:flex; align-items:center; justify-content:center; position:relative; padding:0 8px; }
 .navbar-title{ opacity:0; transition:opacity var(--dur-fast) linear; }
-.navbar-action{ position:absolute; right:4px; top:0; }
+.navbar-action{ position:absolute; right:4px; top:3px; }
 body.scrolled .navbar{ background:var(--mat-bar); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur); }
 body.scrolled .navbar::after, body.scrolled .navbar-title{ opacity:1; }
-.large-title-wrap{ padding:4px var(--gutter) 16px; }
+/* Large title shares the top bar's row: it sits under the (transparent) bar, beside the settings button. */
+.large-title-wrap{ margin-top:calc(-1 * var(--nav-h)); padding:0 var(--gutter) 16px; }
 .large-title-wrap h1{ margin:0; }
-.title-row{ display:flex; align-items:center; gap:12px; }
+.title-row{ display:flex; align-items:center; gap:12px; min-height:var(--nav-h); padding-right:40px; }
 .title-logo{ flex:none; width:46px; height:46px; border-radius:13px; display:grid; place-items:center; color:#fff;
   background:linear-gradient(145deg,#FF5E7E 0%,#FF375F 45%,#E0244A 100%);
   box-shadow:0 6px 18px rgba(255,55,95,.30), inset 0 1px 0 rgba(255,255,255,.28); }
@@ -110,9 +117,9 @@ body.scrolled .navbar::after, body.scrolled .navbar-title{ opacity:1; }
   font-size:27px; line-height:31px; font-weight:700; letter-spacing:-.028em; font-feature-settings:"ss01","cv11";
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; -webkit-font-smoothing:antialiased; }
 .page-sub{ margin:1px 0 0; min-height:18px; font-size:14px; line-height:18px; font-weight:500; color:var(--label-2); letter-spacing:-.006em;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  text-wrap:pretty; }
 .page-sub b{ color:var(--accent); font-weight:600; }
-nav{ position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--mat-bar); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur); padding-bottom:env(safe-area-inset-bottom); }
+nav{ position:relative; flex:none; z-index:50; background:var(--mat-bar); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur); padding-bottom:env(safe-area-inset-bottom); }
 nav::before{ content:""; position:absolute; top:0; left:0; right:0; height:.5px; background:var(--separator); }
 nav .inner{ max-width:480px; margin:0 auto; display:flex; height:var(--tab-h); }
 nav button{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:none; border:0; padding:4px 0 0; color:var(--label-3); font-size:10px; line-height:12px; font-weight:500; letter-spacing:.01em; }
@@ -124,7 +131,7 @@ nav button:not(:disabled):active{ transform:none; opacity:.6; }
 #v-log:has(.welcome) .savebar{ display:none; }
 .save{ min-height:var(--save-h); border-radius:var(--r-md); font-size:17px; font-weight:600; letter-spacing:-.025em; }
 .save:disabled{ background:var(--fill-2); color:var(--label-3); }
-.toast{ position:fixed; left:50%; z-index:99; bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom));
+.toast{ position:absolute; left:50%; z-index:99; bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom));
   transform:translate(-50%,16px); opacity:0; pointer-events:none; display:flex; align-items:center; gap:10px;
   max-width:calc(100% - 32px); min-height:44px; padding:10px 18px 10px 14px; white-space:nowrap;
   background:var(--mat-thick); -webkit-backdrop-filter:var(--mat-blur); backdrop-filter:var(--mat-blur);
@@ -137,8 +144,8 @@ nav button:not(:disabled):active{ transform:none; opacity:.6; }
 
 /* ── log ── */
 .datebar{ margin:0 0 var(--s3); }
-input#dt.date-pill{ position:relative; text-align:left; width:auto!important; min-height:36px!important; padding:7px 14px 7px 38px!important; border-radius:var(--r-pill)!important;
-  background-color:var(--fill-2)!important; font-size:15px!important; line-height:20px!important; font-weight:600; color:var(--label);
+input#dt.date-pill{ position:relative; text-align:left; width:auto!important; min-height:44px!important; padding:11px 16px 11px 40px!important; border-radius:var(--r-pill)!important;
+  background-color:var(--fill-2)!important; font-size:16px!important; line-height:20px!important; font-weight:600; color:var(--label);
   background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23FF375F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>')!important;
   background-repeat:no-repeat!important; background-position:12px center!important; background-size:18px!important; }
 .date-pill::-webkit-date-and-time-value{ text-align:left; }
@@ -194,7 +201,7 @@ input#dt.date-pill{ position:relative; text-align:left; width:auto!important; mi
 .xbtn:active{ color:var(--red); }
 .set-actions{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
 .notewrap{ margin-top:8px; }
-.notewrap input{ background:transparent; padding:8px 4px; margin-left:-4px; min-height:36px; font-size:15px; line-height:20px; color:var(--label-2); }
+.notewrap input{ background:transparent; padding:8px 4px; margin-left:-4px; min-height:36px; font-size:16px; line-height:20px; color:var(--label-2); }
 .notewrap input:focus{ background:var(--fill-3); color:var(--label); box-shadow:none; }
 .cardfoot{ display:flex; align-items:center; justify-content:space-between; margin-top:2px; }
 .cardvol{ font-family:var(--font-rounded); font-variant-numeric:tabular-nums; font-size:13px; line-height:18px; color:var(--label-2); }
@@ -245,7 +252,7 @@ input#dt.date-pill{ position:relative; text-align:left; width:auto!important; mi
 .hhead:active{ background:var(--bg-elevated-2); }
 .hleft{ flex:1; min-width:0; }
 .hdate{ font-size:17px; line-height:22px; font-weight:600; }
-.hsub{ font-size:15px; line-height:20px; color:var(--label-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hsub{ font-size:15px; line-height:20px; color:var(--label-2); overflow-wrap:anywhere; }
 .hright{ display:flex; align-items:center; gap:6px; flex-shrink:0; }
 .hvol{ font-family:var(--font-rounded); font-variant-numeric:tabular-nums; font-size:17px; line-height:22px; font-weight:600; }
 .hvol small{ font-size:13px; font-weight:500; color:var(--label-2); margin-left:2px; }
@@ -273,7 +280,7 @@ input#dt.date-pill{ position:relative; text-align:left; width:auto!important; mi
 .dayrow{ display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:12px 12px 12px 16px; background:transparent; border:0; color:var(--label); text-align:left; }
 .dayrow:not(:disabled):active{ transform:none; background:var(--bg-elevated-2); }
 .dayrow .ddot{ width:10px; height:10px; border-radius:50%; background:var(--day); flex-shrink:0; }
-.dayrow .dname{ flex:1; min-width:0; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dayrow .dname{ flex:1; min-width:0; font-size:17px; overflow-wrap:anywhere; }
 .dayrow .dcount{ font-size:15px; color:var(--label-2); }
 .daycard.open .dayrow .hchev{ transform:rotate(90deg); }
 .daybody{ display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--dur-base) var(--ease-in); }
@@ -358,7 +365,7 @@ input#dt.date-pill{ position:relative; text-align:left; width:auto!important; mi
 .toggle::before{ content:""; position:absolute; top:2px; bottom:2px; left:2px; width:calc(50% - 2px); border-radius:7px; background:#636366;
   box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04); transition:transform var(--dur-base) var(--ease-out); }
 .toggle:has(button[data-m="e1rm"][data-on="1"])::before{ transform:translateX(100%); }
-.toggle button{ position:relative; z-index:1; min-height:32px; border:0; background:transparent; color:var(--label); font-size:13px; line-height:18px; font-weight:500; border-radius:7px; }
+.toggle button{ position:relative; z-index:1; min-height:40px; border:0; background:transparent; color:var(--label); font-size:13px; line-height:18px; font-weight:500; border-radius:7px; }
 .toggle button[data-on="1"]{ font-weight:600; }
 .toggle button:not(:disabled):active{ transform:none; opacity:.7; }
 .progstat{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px; }
@@ -368,15 +375,15 @@ input#dt.date-pill{ position:relative; text-align:left; width:auto!important; mi
 .up{ color:var(--green); } .down{ color:var(--red); } .flat{ color:var(--label-2); }
 svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-action:pan-y; cursor:crosshair; }
 .note-small{ color:var(--label-2); font-size:13px; line-height:18px; margin:10px 0 0; }
-.bar{ display:grid; grid-template-columns:104px 1fr 48px; gap:10px; align-items:center; min-height:30px; }
+.bar{ display:grid; grid-template-columns:minmax(0,128px) 1fr 40px; gap:10px; align-items:center; min-height:30px; }
 .bar + .bar{ margin-top:6px; }
-.bar .bl{ font-size:15px; line-height:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar .bl{ font-size:15px; line-height:20px; overflow-wrap:anywhere; }
 .bar .bt{ background:var(--fill-3); border-radius:var(--r-pill); height:8px; overflow:hidden; }
 .bar .bf{ height:100%; border-radius:var(--r-pill); min-width:4px; transition:width .5s var(--ease-out); }
 .bar .bn{ font-family:var(--font-rounded); font-variant-numeric:tabular-nums; font-size:15px; color:var(--label-2); text-align:right; }
 
 /* ── sheets ── */
-.sheet{ position:fixed; inset:0; z-index:80; }
+.sheet{ position:absolute; inset:0; z-index:80; }
 .sheet[hidden]{ display:none; }
 .action-sheet{ z-index:90; }
 .sheet-scrim{ position:absolute; inset:0; background:var(--scrim); opacity:0; }
@@ -434,6 +441,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 </style>
 </head>
 <body class="tab-log">
+<main class="scroller" id="scroller">
 <div class="wrap">
   <header class="navbar" id="navbar">
     <div class="navbar-inner">
@@ -502,7 +510,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
     </div>
   </section>
 </div>
-
+</main>
 
 <nav aria-label="Sections"><div class="inner">
   <button data-tab="log" data-on="1" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></svg><span>Log</span></button>
@@ -568,6 +576,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 const SEED = {"templates":{"Back + Biceps":[{"name":"Deadlift","target":""},{"name":"Lat Pulldowns","target":"4\u00d710-12"},{"name":"Seated Row","target":"3\u00d710-12"},{"name":"Barell Bicep Curl","target":"3\u00d78-10"},{"name":"Hammer Curl","target":""}],"Legs":[{"name":"Leg Day Warmup","target":""},{"name":"Leg Press","target":"3\u00d710"},{"name":"Lunges","target":""},{"name":"Leg Curl","target":"3\u00d712"},{"name":"Standing Calf Raises","target":""}],"Chest + Triceps":[{"name":"Flat Bench Press","target":"4\u00d76-8"},{"name":"Incline Dumbbell Press","target":"3\u00d78-10"},{"name":"Pec Deck Fly","target":"3\u00d712-15"},{"name":"Close Grip Bench Press","target":"3\u00d76-8"},{"name":"Rope Push down","target":"3\u00d710-12"}],"Shoulders + Arms":[{"name":"Overhead Press Machine","target":"4\u00d76-8"},{"name":"Dumbell Lateral Raise","target":"4\u00d712"},{"name":"Rear Delt Fly","target":"3\u00d715"},{"name":"EZ bar Curl","target":"3\u00d78"},{"name":"Skull Scrushers","target":"3\u00d78"}],"Upper Strength":[{"name":"Flat Bench Press","target":"4\u00d76-8"},{"name":"Row","target":"3\u00d75"},{"name":"Lat Pulldowns","target":"4\u00d710-12"},{"name":"Dips","target":""},{"name":"Treadmill 5 Min","target":""}],"Cardio / Mobility":[],"Full Body":[],"Rest Day":[]},"history":[{"date":"2025-10-07","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":13},{"w":35.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":20},{"w":35.0,"reps":13},{"w":40.0,"reps":5}],"note":""},{"name":"T-Bar Row","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":12},{"w":25.0,"reps":5}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":7.5,"reps":5},{"w":7.5,"reps":6},{"w":7.5,"reps":5}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Concentration Curl","sets":[{"w":7.5,"reps":15},{"w":7.5,"reps":13},{"w":10.0,"reps":5}],"note":""}]},{"date":"2025-10-08","type":"Shoulders + Arms","exercises":[{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":14},{"w":7.5,"reps":10}],"note":""},{"name":"Front Plate Raise","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":"One/hand"},{"name":"Face Pulls","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":20},{"w":25.0,"reps":12}],"note":""},{"name":"Overhead Press Machine","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":15},{"w":14.0,"reps":8}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":13},{"w":15.0,"reps":8}],"note":"Increase 1 set"},{"name":"Shrugs","sets":[{"w":10.0,"reps":20},{"w":12.5,"reps":20},{"w":15.0,"reps":13}],"note":""}]},{"date":"2025-10-09","type":"Legs","exercises":[{"name":"Bodyweight Squats","sets":[{"w":0.0,"reps":20},{"w":2.5,"reps":20},{"w":5.0,"reps":20}],"note":""},{"name":"Sitting Leg Press","sets":[{"w":40.0,"reps":20},{"w":45.0,"reps":20},{"w":50.0,"reps":20}],"note":""},{"name":"Romanian Deadlift","sets":[{"w":10.0,"reps":10},{"w":15.0,"reps":8},{"w":20.0,"reps":5}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2025-10-13","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":15},{"w":12.5,"reps":10}],"note":"Can Go to 10 on first set"},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":10},{"w":10.0,"reps":5}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":30.0,"reps":10},{"w":35.0,"reps":5},{"w":30.0,"reps":5}],"note":""},{"name":"Seated Chest Press","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":20},{"w":20.0,"reps":19}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":"Body weight"},{"name":"Overhead Dumbell Extension","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":10.0,"reps":5}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]},{"date":"2025-10-14","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":15},{"w":35.0,"reps":5}],"note":"Cant get more weight"},{"name":"Rev. Lat Pull","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":20},{"w":35.0,"reps":7}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":20},{"w":35.0,"reps":20},{"w":40.0,"reps":6}],"note":""},{"name":"T-Bar Row","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":17},{"w":25.0,"reps":10}],"note":""},{"name":"Dumbell Pullover","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":10.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":7.5,"reps":20},{"w":7.5,"reps":15},{"w":10.0,"reps":5}],"note":"Can do second set with 10kg"},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":15},{"w":10.0,"reps":10}],"note":""},{"name":"Concentration Curl","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""}]},{"date":"2025-10-28","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":10.0,"reps":10}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":10.0,"reps":6}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":10},{"w":30.0,"reps":7}],"note":""},{"name":"Seated Chest Press","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":15},{"w":25.0,"reps":7}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":15},{"w":0.0,"reps":15},{"w":0.0,"reps":10}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":5},{"w":7.5,"reps":2}],"note":""}]},{"date":"2025-12-05","type":"Upper Strength","exercises":[{"name":"Flat Bench Press","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10},{"w":7.5,"reps":11}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":12},{"w":30.0,"reps":7}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":15},{"w":25.0,"reps":19}],"note":""},{"name":"Seated Row","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":12},{"w":25.0,"reps":10}],"note":""},{"name":"Dumbell Pullover","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20},{"w":5.0,"reps":5}],"note":""}]},{"date":"2025-12-06","type":"Upper Strength","exercises":[{"name":"Barell Bicep Curl","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20},{"w":10.0,"reps":18}],"note":"Superset with Rope pushdown"},{"name":"Rope Push down","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":20},{"w":15.0,"reps":20}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Incline Dumbell Curl","sets":[{"w":4.0,"reps":20},{"w":5.0,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Triceps Kickback","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20}],"note":""},{"name":"Hammer Curl","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":15}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":""},{"name":"Preacher Curl","sets":[{"w":5.0,"reps":10},{"w":7.5,"reps":10},{"w":5.0,"reps":10}],"note":""}]},{"date":"2025-12-08","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":7.5,"reps":20},{"w":7.5,"reps":20},{"w":10.0,"reps":15}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":15},{"w":10.0,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":10},{"w":30.0,"reps":7}],"note":""},{"name":"Seated Chest Press","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":10},{"w":25.0,"reps":5}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":7}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":10},{"w":15.0,"reps":5},{"w":10.0,"reps":10}],"note":""}]},{"date":"2025-12-09","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":12},{"w":35.0,"reps":5}],"note":""},{"name":"Rev. Lat Pull","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":20},{"w":35.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":20},{"w":35.0,"reps":7}],"note":""},{"name":"T-Bar Row","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":10},{"w":25.0,"reps":5}],"note":""},{"name":"Dumbell Pullover","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":12.5,"reps":12}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":15},{"w":15.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":40},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Concentration Curl","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""}]},{"date":"2025-12-10","type":"Legs","exercises":[{"name":"Step Ups","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""},{"name":"Sitting Leg Press","sets":[{"w":35.0,"reps":20},{"w":40.0,"reps":20},{"w":45.0,"reps":20}],"note":""},{"name":"Romanian Deadlift","sets":[{"w":20.0,"reps":20},{"w":20.0,"reps":15},{"w":20.0,"reps":7}],"note":""}]},{"date":"2025-12-17","type":"Shoulders + Arms","exercises":[{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20},{"w":7.5,"reps":7}],"note":"Side"},{"name":"Front Plate Raise","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":15},{"w":10.0,"reps":10}],"note":""},{"name":"Face Pulls","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":20},{"w":25.0,"reps":10}],"note":""},{"name":"Overhead Press Machine","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":15},{"w":15.0,"reps":7}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":10},{"w":15.0,"reps":6}],"note":""},{"name":"Shrugs","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":12.5,"reps":20}],"note":""}]},{"date":"2025-12-18","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":12},{"w":35.0,"reps":5}],"note":""},{"name":"Rev. Lat Pull","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":19},{"w":35.0,"reps":9}],"note":""},{"name":"Seated Row","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":20}],"note":"Can increase 1st ser"},{"name":"Deadlift","sets":[{"w":10.0,"reps":10},{"w":20.0,"reps":10},{"w":30.0,"reps":5}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":10},{"w":15.0,"reps":7}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]},{"date":"2025-12-22","type":"Upper Strength","exercises":[{"name":"Rope Push down","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":12},{"w":10.0,"reps":20}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":15},{"w":15.0,"reps":10}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":15},{"w":7.5,"reps":15}],"note":""},{"name":"Incline Dumbell Curl","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":10.0,"reps":20}],"note":""},{"name":"Triceps Kickback","sets":[{"w":5.0,"reps":20},{"w":2.5,"reps":20},{"w":2.5,"reps":20}],"note":""},{"name":"Preacher Curl","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":20}],"note":""}]},{"date":"2025-12-23","type":"Legs","exercises":[{"name":"Bodyweight Squats","sets":[{"w":0.0,"reps":20},{"w":5.0,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Sitting Leg Press","sets":[{"w":35.0,"reps":20},{"w":40.0,"reps":20},{"w":45.0,"reps":20}],"note":"Can increase"},{"name":"Romanian Deadlift","sets":[{"w":20.0,"reps":10},{"w":10.0,"reps":30},{"w":10.0,"reps":40}],"note":""}]},{"date":"2026-01-08","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":8},{"w":10.0,"reps":8}],"note":"Can increase"},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":15},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":""},{"name":"EZ bar Curl","sets":[{"w":5.0,"reps":15},{"w":5.0,"reps":15},{"w":5.0,"reps":15}],"note":""},{"name":"Skull Scrushers","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":""}]},{"date":"2026-01-09","type":"Upper Strength","exercises":[{"name":"Flat Bench Press","sets":[{"w":14.0,"reps":8},{"w":14.0,"reps":8},{"w":14.0,"reps":6}],"note":""},{"name":"Row","sets":[{"w":20.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""}]},{"date":"2026-01-12","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":3}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":7},{"w":25.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":12},{"w":35.0,"reps":12},{"w":35.0,"reps":12}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":8}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":15},{"w":10.0,"reps":15},{"w":10.0,"reps":8},{"w":7.5,"reps":5}],"note":""}]},{"date":"2026-01-20","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":15.0,"reps":12},{"w":15.0,"reps":12},{"w":15.0,"reps":12}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-01-22","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":7},{"w":20.0,"reps":3}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":"Can in increase"},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":15},{"w":20.0,"reps":15},{"w":20.0,"reps":15}],"note":"Can increase"},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":8},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""}]},{"date":"2026-01-27","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":3}],"note":"Can increase"},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":8},{"w":25.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":12},{"w":35.0,"reps":12},{"w":35.0,"reps":12}],"note":"Can increase"},{"name":"Barell Bicep Curl","sets":[{"w":14.0,"reps":10},{"w":14.0,"reps":10},{"w":14.0,"reps":10}],"note":"Can increase"},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":8},{"w":10.0,"reps":6},{"w":10.0,"reps":6}],"note":""}]},{"date":"2026-01-28","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":"Can increase"},{"name":"Leg Curl","sets":[{"w":15.0,"reps":15},{"w":15.0,"reps":15},{"w":15.0,"reps":15}],"note":"Can increase"},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-01-30","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":6}],"note":"Can increase"},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":12},{"w":5.0,"reps":12},{"w":5.0,"reps":12},{"w":5.0,"reps":12}],"note":"Can increase"},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":"Can try increase"},{"name":"EZ bar Curl","sets":[{"w":10.0,"reps":8},{"w":10.0,"reps":8},{"w":10.0,"reps":8}],"note":""},{"name":"Skull Scrushers","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":"Can add weight"}]},{"date":"2026-04-13","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":5.0,"reps":10},{"w":10.0,"reps":8}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":20.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":8}],"note":""},{"name":"Seated Row","sets":[{"w":15.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":2.5,"reps":10},{"w":2.5,"reps":10},{"w":2.5,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":2.5,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":8}],"note":""}]},{"date":"2026-04-14","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":5.0,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":15},{"w":25.0,"reps":15},{"w":25.0,"reps":7},{"w":20.0,"reps":4}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":6},{"w":0.0,"reps":6},{"w":0.0,"reps":5}],"note":""}]},{"date":"2026-04-15","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""},{"name":"Leg Curl","sets":[{"w":10.0,"reps":15},{"w":10.0,"reps":10},{"w":10.0,"reps":8}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-04-16","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":5.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":8},{"w":5.0,"reps":8},{"w":5.0,"reps":9},{"w":5.0,"reps":9}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"EZ bar Curl","sets":[{"w":0.0,"reps":10},{"w":2.5,"reps":10},{"w":2.5,"reps":10}],"note":""},{"name":"Skull Scrushers","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":8}],"note":""}]},{"date":"2026-04-21","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":5.0,"reps":10},{"w":10.0,"reps":10},{"w":15.0,"reps":10},{"w":20.0,"reps":5}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":8},{"w":25.0,"reps":9}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":8},{"w":25.0,"reps":9}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":5},{"w":20.0,"reps":5}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":15.0,"reps":10},{"w":10.0,"reps":6}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":5}],"note":""}]},{"date":"2026-04-22","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":20.0,"reps":5},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""}]},{"date":"2026-05-04","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":14.0,"reps":5},{"w":14.0,"reps":5}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":20.0,"reps":14},{"w":20.0,"reps":14},{"w":20.0,"reps":14},{"w":20.0,"reps":14}],"note":""}]},{"date":"2026-05-05","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":5.0,"reps":8},{"w":7.5,"reps":8}],"note":""},{"name":"Leg Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-05-09","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Rope Push down","sets":[{"w":5.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":8}],"note":""}]},{"date":"2026-05-10","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":10.0,"reps":8},{"w":10.0,"reps":8},{"w":10.0,"reps":8},{"w":10.0,"reps":8}],"note":""},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":10},{"w":4.0,"reps":4}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":10}],"note":""},{"name":"EZ bar Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":6}],"note":""}]},{"date":"2026-05-11","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":9}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":7.4,"reps":8},{"w":7.4,"reps":8},{"w":7.4,"reps":8}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":14},{"w":7.5,"reps":14},{"w":7.5,"reps":11}],"note":""}]},{"date":"2026-05-13","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":20.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-05-18","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":30.0,"reps":6},{"w":30.0,"reps":7},{"w":30.0,"reps":7}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]},{"date":"2026-05-19","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":15.0,"reps":12},{"w":15.0,"reps":12},{"w":15.0,"reps":12}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-05-20","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":6},{"w":20.0,"reps":6},{"w":20.0,"reps":4}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":10},{"w":25.0,"reps":5},{"w":20.0,"reps":8}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":8},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":5},{"w":5.0,"reps":5},{"w":10.0,"reps":4},{"w":5.0,"reps":6}],"note":""}]},{"date":"2026-05-23","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":20.0,"reps":7},{"w":20.0,"reps":7},{"w":20.0,"reps":7},{"w":20.0,"reps":6}],"note":""},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":14},{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"EZ bar Curl","sets":[{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":8}],"note":""},{"name":"Skull Scrushers","sets":[{"w":5.0,"reps":2},{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":""}]},{"date":"2026-05-24","type":"Upper Strength","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":5}],"note":""},{"name":"Row","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":8}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""}]},{"date":"2026-05-25","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":30.0,"reps":8},{"w":30.0,"reps":8},{"w":30.0,"reps":8}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":11},{"w":35.0,"reps":11},{"w":35.0,"reps":11}],"note":"Can increase"},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":10}],"note":"Can increase"},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""}]},{"date":"2026-05-26","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":20.0,"reps":12},{"w":20.0,"reps":12},{"w":20.0,"reps":12}],"note":""}]},{"date":"2026-06-03","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":6},{"w":20.0,"reps":4}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":"Can increase"},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":7},{"w":20.0,"reps":3}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":8},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":9},{"w":5.0,"reps":3}],"note":""}]},{"date":"2026-06-04","type":"Legs","exercises":[{"name":"Leg Day Warmup","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Leg Press","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":"Can increase"},{"name":"Lunges","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":20.0,"reps":12},{"w":20.0,"reps":12},{"w":20.0,"reps":12}],"note":"Can increase"}]},{"date":"2026-06-05","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":6},{"w":40.0,"reps":6},{"w":40.0,"reps":6}],"note":"Can increase reps"},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12}],"note":"Pull till upper chest with same weight"},{"name":"Seated Row","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":11},{"w":15.0,"reps":11},{"w":15.0,"reps":9}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":10}],"note":"Can increase"}]},{"date":"2026-06-08","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":6},{"w":40.0,"reps":6}],"note":"Upper hamstrings pain for a while so slipping next sets"},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":7},{"w":25.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":12.5,"reps":12},{"w":12.5,"reps":12},{"w":12.5,"reps":12}],"note":""}]},{"date":"2026-06-10","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":50.0,"reps":8},{"w":50.0,"reps":8},{"w":50.0,"reps":8}],"note":""},{"name":"Lunges","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":"Can increase"},{"name":"Leg Curl","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":"Can increase"}]},{"date":"2026-06-15","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":6},{"w":40.0,"reps":6}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":6},{"w":20.0,"reps":4}],"note":""}]},{"date":"2026-06-29","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":11},{"w":25.0,"reps":11},{"w":25.0,"reps":11},{"w":25.0,"reps":11}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""}]},{"date":"2026-06-30","type":"Legs","exercises":[{"name":"Leg Day Warmup","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":"Only squats"},{"name":"Leg Press","sets":[{"w":40.0,"reps":8},{"w":40.0,"reps":6}],"note":""}]},{"date":"2026-07-20","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":8}],"note":""}]},{"date":"2026-07-21","type":"Legs","exercises":[{"name":"Leg Day Warmup","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Leg Press","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Lunges","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":""}]},{"date":"2026-07-22","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":8},{"w":15.0,"reps":6}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]}],"allExercises":["Arms  (Round  + Inpull  +  Outpull)","Barell Bicep Curl","Bodyweight Squats","Close Grip Bench Press","Concentration Curl","Deadlift","Deadlift Warm Up","Dips","Dumbell Lateral Raise","Dumbell Pullover","EZ bar Curl","Face Pulls","Farmers Hold","Flat Bench Press","Front Plate Raise","Hammer Curl","Hip Thrust","Incline Dumbbell Press","Incline Dumbell Curl","Lat Pulldowns","Leg Curl","Leg Day Warmup","Leg Press","Light Lat Pull Warmup","Lunges","Overhead Dumbell Extension","Overhead Press Machine","Pec Deck Fly","Preacher Curl","Rear Delt Fly","Rev. Lat Pull","Romanian Deadlift","Rope Push down","Row","Seated Calf Raises","Seated Chest Press","Seated Row","Shrugs","Sitting Leg Press","Skull Scrushers","Standing Calf Raises","Step Ups","T-Bar Row","Treadmill 5 Min","Triceps Kickback","Weight","Wrist Curl + Reverse Curl"]};
 const SESS_KEY="ironlog:sessions:v1", PLANS_KEY="ironlog:plans:v1", CLOUD_KEY="ironlog:jsonbin:v1";
 const $=s=>document.querySelector(s);
+const SCROLLER=document.getElementById("scroller");
 const PALETTE=["#2A9D8F","#E9C46A","#8367C7","#E76F51","#4A90D9","#F4A261","#83C25B","#C9CED6","#D65DB1","#5AC8FA","#B5651D","#9FB233"];
 
 // storage: localStorage with in-memory fallback
@@ -613,6 +622,7 @@ const ICON_PLUS='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke=
 const ICON_TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 const ICON_CHEV='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 const hasVal=v=>v!==""&&v!=null;
+const toNum=v=>{ const n=parseFloat(String(v??"").replace(",",".")); return Number.isFinite(n)&&n>=0?n:0; };
 const setFilled=s=>hasVal(s.w)||hasVal(s.reps);
 const moveItem=(arr,from,to)=>{if(to<0||to>=arr.length||from===to)return false;const [x]=arr.splice(from,1);arr.splice(to,0,x);return true;};
 const volume=s=>{let v=0;(s.exercises||[]).forEach(e=>(e.sets||[]).forEach(st=>{v+=(+st.w||0)*(+st.reps||0);}));return v;};
@@ -686,7 +696,7 @@ function createSheet(root){
     if(!anim)render(h);
     if(prefersReducedMotion())panel.style.opacity="0";
     openSheets.push({root}); setBackgroundInert(true);
-    document.documentElement.style.overflow="hidden";
+    SCROLLER.classList.add("locked");
     animateTo(0,{damping:1,response:0.35});
     const f=initialFocus||panel.querySelector("[data-sheet-dismiss].btn, button, input");
     setTimeout(()=>f&&f.focus({preventScroll:true}),30);
@@ -696,7 +706,7 @@ function createSheet(root){
     isOpen=false;
     const idx=openSheets.findIndex(s=>s.root===root); if(idx>=0)openSheets.splice(idx,1);
     root.classList.remove("is-behind");
-    if(!openSheets.length){ setBackgroundInert(false); document.documentElement.style.overflow=""; }
+    if(!openSheets.length){ setBackgroundInert(false); SCROLLER.classList.remove("locked"); }
     else openSheets.forEach((s,i)=>s.root.classList.toggle("is-behind",i<openSheets.length-1));
     animateTo(h,{velocity,damping:Math.abs(velocity)>300?0.85:1,response:0.3,done:()=>{
       if(isOpen)return;
@@ -776,8 +786,8 @@ document.addEventListener("click",e=>{
     closeMenus(false);
     if(willOpen){
       const r=toggle.getBoundingClientRect();
-      menu.classList.toggle("up", window.innerHeight-r.bottom<260);
-      menu.dataset.open="1"; toggle.setAttribute("aria-expanded","true"); menuOpenY=scrollY;
+      menu.classList.toggle("up", SCROLLER.getBoundingClientRect().bottom-r.bottom<260);
+      menu.dataset.open="1"; toggle.setAttribute("aria-expanded","true"); menuOpenY=SCROLLER.scrollTop;
     }
     return;
   }
@@ -793,7 +803,7 @@ document.addEventListener("keydown",e=>{
   }
 });
 let menuOpenY=0;
-window.addEventListener("scroll",()=>{ if(Math.abs(scrollY-menuOpenY)>24)closeMenus(false); },{passive:true});
+SCROLLER.addEventListener("scroll",()=>{ if(Math.abs(SCROLLER.scrollTop-menuOpenY)>24)closeMenus(false); },{passive:true});
 
 // ================= Log =================
 const newDraft=()=>({editingId:null,date:todayISO(),type:null,exercises:[]});
@@ -986,6 +996,7 @@ function renderExs(){
   box.querySelectorAll("input[data-f]").forEach(inp=>{ inp.oninput=()=>{
     const i=+inp.dataset.i,f=inp.dataset.f,ex=state.draft.exercises[i];
     if(f==="w"||f==="reps"){
+      if(inp.value.includes(",")) inp.value=inp.value.replace(/,/g,".");
       ex.sets[+inp.dataset.j][f]=inp.value;
       const cv=$("#cv-"+i); if(cv)cv.innerHTML=cardVolText(ex);
       updateSummary();
@@ -1030,7 +1041,7 @@ function saveSession(){
   const editing=!!state.draft.editingId;
   const clean={id:state.draft.editingId||uid(),date:state.draft.date,type:state.draft.type,
     exercises:state.draft.exercises.map(e=>({name:e.name,target:e.target,
-      sets:e.sets.filter(s=>(s.w!==""&&s.w!=null)||(s.reps!==""&&s.reps!=null)).map(s=>({w:s.w===""?0:+s.w,reps:s.reps===""?0:+s.reps})),
+      sets:e.sets.filter(s=>(s.w!==""&&s.w!=null)||(s.reps!==""&&s.reps!=null)).map(s=>({w:toNum(s.w),reps:toNum(s.reps)})),
       note:e.note})).filter(e=>e.sets.length||state.draft.type==="Rest Day")};
   if(editing){ const i=state.sessions.findIndex(x=>x.id===state.draft.editingId);
     if(i>=0) state.sessions[i]=clean; else state.sessions.push(clean); }
@@ -1326,18 +1337,21 @@ function exportJSON(){
 function importJSON(file){
   const r=new FileReader();
   r.onload=async()=>{ let arr;
-    try{ arr=JSON.parse(r.result); if(!Array.isArray(arr))throw new Error("bad"); }
+    try{ arr=JSON.parse(r.result); if(!Array.isArray(arr))throw new Error("bad");
+      arr=arr.filter(x=>x&&typeof x.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&typeof x.type==="string")
+        .map(x=>({...x,id:x.id||uid(),exercises:Array.isArray(x.exercises)?x.exercises:[]}));
+      if(!arr.length)throw new Error("empty"); }
     catch(e){ noticeSheet("Can't restore this file","That file isn't a valid Iron Log backup."); return; }
     if(!(await confirmSheet({title:`Restore ${arr.length} sessions?`,message:"This replaces everything currently in the app.",confirmLabel:"Restore",destructive:true})))return;
-    state.sessions=arr;store.set(SESS_KEY,state.sessions);progExercise=null;renderChips();renderHistory();renderStats();renderDays();toast("Data restored");
+    state.sessions=arr;store.set(SESS_KEY,state.sessions);progExercise=null;renderChips();renderHistory();renderStats();renderDays();maybeCloud();toast("Data restored");
   };
   r.readAsText(file);
 }
 function exportCSV(){
   const rows=[["Date","Type","Exercise","Set","Weight_kg","Reps","Note"]];
   [...state.sessions].sort((a,b)=>a.date<b.date?-1:1).forEach(s=>(s.exercises||[]).forEach(e=>(e.sets||[]).forEach((st,i)=>
-    rows.push([s.date,s.type,e.name,i+1,st.w||0,st.reps||0,(e.note||"").replace(/"/g,'""')]))));
-  const csv=rows.map(r=>r.map(c=>/[",\n]/.test(""+c)?`"${c}"`:c).join(",")).join("\n");
+    rows.push([s.date,s.type,e.name,i+1,st.w||0,st.reps||0,e.note||""]))));
+  const csv=rows.map(r=>r.map(c=>{ const v=String(c??""); return /[",\n\r]/.test(v)?`"${v.replace(/"/g,'""')}"`:v; }).join(",")).join("\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   const a=document.createElement("a");a.href=url;a.download="iron_log_export.csv";a.click();URL.revokeObjectURL(url);toast("CSV downloaded");
 }
@@ -1467,7 +1481,7 @@ function switchTab(t){ activeTab=t;
   const TITLES={log:"Log Workout",hist:"History",days:"Training Split",stats:"Summary"};
   setTitle(t==="log"&&state.draft&&state.draft.editingId?"Edit Session":TITLES[t]);
   closeMenus(false);
-  if(t==="hist")renderHistory(); if(t==="stats")renderStats(); if(t==="days")renderDays(); window.scrollTo(0,0);
+  if(t==="hist")renderHistory(); if(t==="stats")renderStats(); if(t==="days")renderDays(); SCROLLER.scrollTop=0;
 }
 let toastTimer=null;
 function toast(m,opts={}){
@@ -1515,9 +1529,30 @@ function init(){
   const settings=createSheet(document.getElementById("settingsSheet"));
   $("#openSettings").onclick=()=>settings.open();
   $("#statsDataLink").onclick=()=>settings.open();
-  const navH=Math.round(document.getElementById("navbar").getBoundingClientRect().height);
-  new IntersectionObserver(([en])=>document.body.classList.toggle("scrolled",!en.isIntersecting),{rootMargin:`-${navH}px 0px 0px 0px`,threshold:0})
-    .observe(document.querySelector(".large-title-wrap h1"));
+  // The large title shares the bar's row, so only switch to the compact blurred bar (with its small centred
+  // title) once the whole title row has scrolled up past the status-bar inset — otherwise the two titles overlap.
+  const navPadTop=Math.round(parseFloat(getComputedStyle(document.getElementById("navbar")).paddingTop)||0);
+  new IntersectionObserver(([en])=>document.body.classList.toggle("scrolled",!en.isIntersecting),{root:SCROLLER,rootMargin:`-${navPadTop}px 0px 0px 0px`,threshold:0})
+    .observe(document.querySelector(".title-row"));
+
+  // iOS standalone: after launch, rotation or keyboard dismissal WebKit can leave the page offset, which makes
+  // bars render mid-screen and taps miss. The document itself never scrolls here, so snap it back to 0,0.
+  const isField=el=>el&&el.matches&&el.matches("input,textarea,select,[contenteditable]");
+  const heal=()=>{ if(isField(document.activeElement))return; if(window.scrollX||window.scrollY)window.scrollTo(0,0); };
+  window.addEventListener("focusout",()=>setTimeout(heal,60));
+  window.addEventListener("pageshow",heal);
+  window.addEventListener("orientationchange",()=>setTimeout(heal,300));
+  if(window.visualViewport)visualViewport.addEventListener("resize",heal);
+  requestAnimationFrame(heal); setTimeout(heal,300);
+
+  // Home-screen apps stay alive for days: roll an untouched draft over to today when the app comes back.
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState!=="visible")return;
+    heal();
+    const d=state.draft;
+    if(d&&!d.editingId&&!draftHasData()&&d.date!==todayISO()){ d.date=todayISO(); $("#dt").value=d.date; renderExs(); }
+    refreshSub();
+  });
 }
 init();
 </script>

@@ -6,44 +6,68 @@ A minimalist, mobile-first workout tracker that runs entirely in your browser. L
 
 ## Features
 
-- **Single-file PWA** — the whole app is one `index.html`. Installable on iOS/Android, works offline.
-- **Templates for common splits** — Legs, Back + Biceps, Chest + Triceps, Shoulders + Arms, Upper Strength, Cardio, Full Body, Rest Day. Fully editable.
-- **Fast set entry** — pick a day type, weights and reps auto-populate from the template, tap to add sets.
-- **History view** — grouped by date, expandable cards with color-coded workout types.
-- **Progress view** — per-exercise trends: top set, estimated 1RM, and volume over time.
-- **Local-first storage** — all data lives in `localStorage`. Nothing leaves your device by default.
-- **Optional cloud sync** — bring your own JSONBin.io key + bin ID to sync across devices.
-- **Import/export JSON** — full backup and restore.
+### Logging
+- **Templates for common splits** — Legs, Back + Biceps, Chest + Triceps, Shoulders + Arms, Upper Strength, Cardio / Mobility, Full Body, Rest Day. Pick a day and its exercises load in.
+- **"Last time" hints** — every exercise shows your previous sets and note, and the inputs use them as placeholders.
+- **Fast set entry** — Add Set, Repeat Last, live set/rep/volume totals, and Undo when you delete a set or exercise.
+- **Edit past sessions** from History; saving replaces the original.
+- **Decimal-friendly inputs** — `7,5` and `7.5` both work, whatever your keyboard locale.
+
+### History, Days and Stats
+- **History** — sessions grouped by month, with expandable cards colour-coded by workout type.
+- **Days (Training Split)** — rename days, change colours, reorder and edit default exercises and targets (sets × reps). Changes apply to future logs only.
+- **Summary** — weekly sessions, consistency heatmap and streak, training volume, per-exercise progression chart (top weight or estimated 1RM, drag to scrub), personal records, sessions by type and a monthly breakdown.
+
+### Data
+- **Local-first storage** — everything lives in `localStorage` on your device.
+- **Optional cloud backup** — bring your own JSONBin.io key; every save backs up automatically.
+- **Backup / restore to file** (JSON) and **export to spreadsheet** (CSV).
+
+### Native-feeling on iPhone and Android
+- **Installable PWA** with a proper app icon and web manifest (Add to Home Screen on iOS, Install app on Android).
+- **Full-screen app shell** — tab bar and header stay anchored on iPhone home-screen apps (no mid-screen bars or dead taps after launch, rotation or the keyboard closing), with notch and home-indicator safe areas respected.
+- **No accidental zoom** — every text field is at least 16px, so iOS doesn't zoom in when you tap one.
+- **44px+ touch targets**, Apple-style bottom sheets, reduced-motion, reduced-transparency and increased-contrast support.
+- **Rolls over to today** when you reopen the app the next day without having entered anything.
+- Tested from 320px (iPhone SE) to 430px (Pro Max / large Android) wide, plus landscape.
 
 ## Usage
 
-Just open the site in a browser. On mobile, use "Add to Home Screen" to install as a PWA.
+Open the site in a browser. On iPhone, tap Share → **Add to Home Screen**; on Android, use **Install app** from the browser menu.
+
+> **Updating the Home Screen icon:** iOS only fetches the icon when the app is added. To pick up a new icon, back up first (cloud or file), delete the Home Screen app, re-add it from Safari, then restore.
 
 ### Data
 
 - **Local:** stored under `ironlog:sessions:v1` and `ironlog:plans:v1` in `localStorage`.
-- **Cloud (optional):** enter a [JSONBin.io](https://jsonbin.io) master key and bin ID in the Settings tab. Sync is triggered on every save.
+- **Cloud (optional):** open **Data & Backup** (sliders icon, top right, or the link at the bottom of Summary) and enter a [JSONBin.io](https://jsonbin.io) master key. A private bin is created on your first backup.
 
-### Templates
+## Project files
 
-Edit day plans (name, color, default exercises, target sets × reps) in the Plans tab. Changes apply to future logs; past sessions are unaffected.
+| File | Purpose |
+|---|---|
+| `index.html` | The whole app: HTML, CSS and JS |
+| `manifest.webmanifest` | PWA manifest (name, colours, icons) |
+| `apple-touch-icon.png` | 180×180 iOS Home Screen icon |
+| `icon-192.png`, `icon-512.png` | Android / PWA icons (512 is also the maskable icon) |
+| `icon.svg` | Icon master — edit this and re-export the PNGs |
 
 ## Running locally
 
-No build step. Serve the file with any static server:
+No build step. Serve the folder with any static server:
 
 ```bash
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Or just double-click `index.html`.
+Opening `index.html` directly from disk works, but browsers may block storage there; use a server.
 
 ## Tech
 
-- Vanilla HTML + CSS + JS, no framework.
-- Google Fonts (Oswald + Inter).
-- Optional JSONBin.io for cloud sync.
+- Vanilla HTML + CSS + JS, no framework, no dependencies.
+- System fonts (SF Pro on Apple devices, Roboto on Android).
+- Optional JSONBin.io for cloud backup.
 
 ## License
 
