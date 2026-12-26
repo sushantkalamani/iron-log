@@ -16,7 +16,7 @@ function makeWorld({ localSessions, localPlans, remote = {}, failFetch = false, 
   for (const [path, obj] of Object.entries(remote)) {
     files.set(path, { obj: structuredClone(obj), sha: "sha" + (++shaCounter) });
   }
-  const writes = [];
+  const writes = []; const gets = [];
   const storeData = new Map();
   const state = {
     sessions: structuredClone(localSessions),
@@ -50,7 +50,7 @@ function makeWorld({ localSessions, localPlans, remote = {}, failFetch = false, 
         headers: { get: () => null },
         json: async () => body,
       });
-      if (method === "GET") {
+      if (method === "GET") { gets.push(path);
         if (path === "data/meta.json" && staleMetaReads > 0 && files.has(path)) {
           staleMetaReads--;
           const stale = { version: 1, years: [], sessionCount: 0, sessionsHash: "stale", plansRevision: 0, tombstones: [] };
@@ -80,7 +80,7 @@ function makeWorld({ localSessions, localPlans, remote = {}, failFetch = false, 
   };
   vm.createContext(ctx);
   vm.runInContext(moduleCode, ctx);
-  return { ctx, state, files, writes, storeData, statusEl };
+  return { ctx, state, files, writes, gets, storeData, statusEl };
 }
 
 const sess = (id, date, w = 50) => ({
@@ -207,3 +207,15 @@ await test("stale meta read after write does not fail verification", async () =>
   assert.match(w.statusEl.textContent, /verified/);
 });
 console.log(`\n${passed} integration tests passed (incl. stale-read)`);
+
+await test("background sync with no changes skips session file fetches", async () => {
+  const w = makeWorld({ localSessions: [sess("a", "2026-12-20")], localPlans: legsPlan() });
+  await w.ctx.syncNow(true);
+  w.gets.length = 0; w.writes.length = 0;
+  await w.ctx.syncNow(false);
+  assert.equal(w.writes.length, 0);
+  assert.equal(w.gets.filter(g => g.includes("sessions-")).length, 0,
+    "no session files fetched when nothing changed");
+  assert.match(w.statusEl.textContent, /verified/);
+});
+console.log(`\n${passed} integration tests passed (final)`);

@@ -1612,6 +1612,18 @@ async function syncNow(manual,attempt=0){
     const [metaFile,plansFile]=await Promise.all([
       ghGetFile(spec,"data/meta.json"), ghGetFile(spec,"data/plans.json")]);
     const remoteMeta=metaFile?metaFile.data:{};
+    // Lightweight no-change check for background syncs (app open /
+    // foreground): if nothing is dirty and the remote meta matches
+    // what we last verified, skip fetching session files entirely.
+    // No polling anywhere; this keeps idle cost to two tiny requests.
+    if(!manual&&state.syncMeta.verified&&!state.syncMeta.dirty&&
+       remoteMeta.sessionsHash&&remoteMeta.sessionsHash===state.syncMeta.sessionsHash&&
+       (remoteMeta.plansRevision||0)===(state.syncMeta.plansRevision||0)&&
+       ((plansFile&&plansFile.data.revision)||0)===(state.syncMeta.plansRevision||0)){
+      cloudStatus("Synced "+new Date(state.syncMeta.lastSyncAt).toLocaleTimeString()+
+        " · "+state.syncMeta.sessionCount+" sessions · verified");
+      return;
+    }
     const localYears=[...new Set(state.sessions.map(s=>s.date.slice(0,4)))];
     const years=[...new Set([...(remoteMeta.years||[]),...localYears])].sort();
     const yearFiles={};
