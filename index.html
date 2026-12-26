@@ -557,17 +557,17 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
       </div>
     </div>
     <div class="sheet-content">
-      <h3 class="group-header">Cloud backup</h3>
+      <h3 class="group-header">GitHub sync</h3>
       <div class="sgroup">
-        <div class="sfield"><label for="cloudKey">Master key</label><input type="password" id="cloudKey" placeholder="Paste your JSONBin master key" autocomplete="off"></div>
-        <div class="sfield"><label for="cloudBin">Bin ID</label><input type="text" id="cloudBin" placeholder="Created on first backup" autocomplete="off"></div>
+        <div class="sfield"><label for="cloudKey">GitHub token</label><input type="password" id="cloudKey" placeholder="Paste fine-grained token" autocomplete="off"></div>
+        <div class="sfield"><label for="cloudBin">Data repo</label><input type="text" id="cloudBin" placeholder="sushantkalamani/iron-log-data" autocomplete="off" autocapitalize="none" autocorrect="off"></div>
         <div class="sbtnrow">
-          <button type="button" class="btn btn-tinted" id="cloudPushBtn">Back Up Now</button>
-          <button type="button" class="btn btn-gray" id="cloudPullBtn">Restore from Cloud</button>
+          <button type="button" class="btn btn-tinted" id="cloudPushBtn">Sync Now</button>
+          <button type="button" class="btn btn-gray" id="cloudPullBtn">Pull Routine</button>
         </div>
       </div>
       <p class="group-footer" id="cloudStatus" aria-live="polite"></p>
-      <p class="group-footer">Your key stays on this device. Once it's set, every save backs up automatically. Get a key at jsonbin.io → API Keys.</p>
+      <p class="group-footer">Your token stays on this device. Once it's set, every save syncs automatically to your private data repo, and routine changes from Muse pull in on open. First sync uploads and verifies this device's history — it never replaces it.</p>
       <h3 class="group-header">This device</h3>
       <div class="sgroup">
         <button type="button" class="srow" id="backupBtn">Back Up to File <span class="srow-detail">.json</span></button>
@@ -602,6 +602,8 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 <script>
 const SEED = {"templates":{"Back + Biceps":[{"name":"Deadlift","target":""},{"name":"Lat Pulldowns","target":"4\u00d710-12"},{"name":"Seated Row","target":"3\u00d710-12"},{"name":"Barell Bicep Curl","target":"3\u00d78-10"},{"name":"Hammer Curl","target":""}],"Legs":[{"name":"Leg Day Warmup","target":""},{"name":"Leg Press","target":"3\u00d710"},{"name":"Lunges","target":""},{"name":"Leg Curl","target":"3\u00d712"},{"name":"Standing Calf Raises","target":""}],"Chest + Triceps":[{"name":"Flat Bench Press","target":"4\u00d76-8"},{"name":"Incline Dumbbell Press","target":"3\u00d78-10"},{"name":"Pec Deck Fly","target":"3\u00d712-15"},{"name":"Close Grip Bench Press","target":"3\u00d76-8"},{"name":"Rope Push down","target":"3\u00d710-12"}],"Shoulders + Arms":[{"name":"Overhead Press Machine","target":"4\u00d76-8"},{"name":"Dumbell Lateral Raise","target":"4\u00d712"},{"name":"Rear Delt Fly","target":"3\u00d715"},{"name":"EZ bar Curl","target":"3\u00d78"},{"name":"Skull Scrushers","target":"3\u00d78"}],"Upper Strength":[{"name":"Flat Bench Press","target":"4\u00d76-8"},{"name":"Row","target":"3\u00d75"},{"name":"Lat Pulldowns","target":"4\u00d710-12"},{"name":"Dips","target":""},{"name":"Treadmill 5 Min","target":""}],"Cardio / Mobility":[],"Full Body":[],"Rest Day":[]},"history":[{"date":"2025-10-07","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":13},{"w":35.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":20},{"w":35.0,"reps":13},{"w":40.0,"reps":5}],"note":""},{"name":"T-Bar Row","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":12},{"w":25.0,"reps":5}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":7.5,"reps":5},{"w":7.5,"reps":6},{"w":7.5,"reps":5}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Concentration Curl","sets":[{"w":7.5,"reps":15},{"w":7.5,"reps":13},{"w":10.0,"reps":5}],"note":""}]},{"date":"2025-10-08","type":"Shoulders + Arms","exercises":[{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":14},{"w":7.5,"reps":10}],"note":""},{"name":"Front Plate Raise","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":"One/hand"},{"name":"Face Pulls","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":20},{"w":25.0,"reps":12}],"note":""},{"name":"Overhead Press Machine","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":15},{"w":14.0,"reps":8}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":13},{"w":15.0,"reps":8}],"note":"Increase 1 set"},{"name":"Shrugs","sets":[{"w":10.0,"reps":20},{"w":12.5,"reps":20},{"w":15.0,"reps":13}],"note":""}]},{"date":"2025-10-09","type":"Legs","exercises":[{"name":"Bodyweight Squats","sets":[{"w":0.0,"reps":20},{"w":2.5,"reps":20},{"w":5.0,"reps":20}],"note":""},{"name":"Sitting Leg Press","sets":[{"w":40.0,"reps":20},{"w":45.0,"reps":20},{"w":50.0,"reps":20}],"note":""},{"name":"Romanian Deadlift","sets":[{"w":10.0,"reps":10},{"w":15.0,"reps":8},{"w":20.0,"reps":5}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2025-10-13","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":15},{"w":12.5,"reps":10}],"note":"Can Go to 10 on first set"},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":10},{"w":10.0,"reps":5}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":30.0,"reps":10},{"w":35.0,"reps":5},{"w":30.0,"reps":5}],"note":""},{"name":"Seated Chest Press","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":20},{"w":20.0,"reps":19}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":"Body weight"},{"name":"Overhead Dumbell Extension","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":10.0,"reps":5}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]},{"date":"2025-10-14","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":15},{"w":35.0,"reps":5}],"note":"Cant get more weight"},{"name":"Rev. Lat Pull","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":20},{"w":35.0,"reps":7}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":20},{"w":35.0,"reps":20},{"w":40.0,"reps":6}],"note":""},{"name":"T-Bar Row","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":17},{"w":25.0,"reps":10}],"note":""},{"name":"Dumbell Pullover","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":10.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":7.5,"reps":20},{"w":7.5,"reps":15},{"w":10.0,"reps":5}],"note":"Can do second set with 10kg"},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":15},{"w":10.0,"reps":10}],"note":""},{"name":"Concentration Curl","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""}]},{"date":"2025-10-28","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":10.0,"reps":10}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":10.0,"reps":6}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":10},{"w":30.0,"reps":7}],"note":""},{"name":"Seated Chest Press","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":15},{"w":25.0,"reps":7}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":15},{"w":0.0,"reps":15},{"w":0.0,"reps":10}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":5},{"w":7.5,"reps":2}],"note":""}]},{"date":"2025-12-05","type":"Upper Strength","exercises":[{"name":"Flat Bench Press","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10},{"w":7.5,"reps":11}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":12},{"w":30.0,"reps":7}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":15},{"w":25.0,"reps":19}],"note":""},{"name":"Seated Row","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":12},{"w":25.0,"reps":10}],"note":""},{"name":"Dumbell Pullover","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20},{"w":5.0,"reps":5}],"note":""}]},{"date":"2025-12-06","type":"Upper Strength","exercises":[{"name":"Barell Bicep Curl","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20},{"w":10.0,"reps":18}],"note":"Superset with Rope pushdown"},{"name":"Rope Push down","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":20},{"w":15.0,"reps":20}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Incline Dumbell Curl","sets":[{"w":4.0,"reps":20},{"w":5.0,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Triceps Kickback","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20}],"note":""},{"name":"Hammer Curl","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":15}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":""},{"name":"Preacher Curl","sets":[{"w":5.0,"reps":10},{"w":7.5,"reps":10},{"w":5.0,"reps":10}],"note":""}]},{"date":"2025-12-08","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":7.5,"reps":20},{"w":7.5,"reps":20},{"w":10.0,"reps":15}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":15},{"w":10.0,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":10},{"w":30.0,"reps":7}],"note":""},{"name":"Seated Chest Press","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":10},{"w":25.0,"reps":5}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":7}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":10},{"w":15.0,"reps":5},{"w":10.0,"reps":10}],"note":""}]},{"date":"2025-12-09","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":12},{"w":35.0,"reps":5}],"note":""},{"name":"Rev. Lat Pull","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":20},{"w":35.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":20},{"w":35.0,"reps":7}],"note":""},{"name":"T-Bar Row","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":10},{"w":25.0,"reps":5}],"note":""},{"name":"Dumbell Pullover","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":12.5,"reps":12}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":15},{"w":15.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":40},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Concentration Curl","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""}]},{"date":"2025-12-10","type":"Legs","exercises":[{"name":"Step Ups","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""},{"name":"Sitting Leg Press","sets":[{"w":35.0,"reps":20},{"w":40.0,"reps":20},{"w":45.0,"reps":20}],"note":""},{"name":"Romanian Deadlift","sets":[{"w":20.0,"reps":20},{"w":20.0,"reps":15},{"w":20.0,"reps":7}],"note":""}]},{"date":"2025-12-17","type":"Shoulders + Arms","exercises":[{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":20},{"w":5.0,"reps":20},{"w":7.5,"reps":7}],"note":"Side"},{"name":"Front Plate Raise","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":15},{"w":10.0,"reps":10}],"note":""},{"name":"Face Pulls","sets":[{"w":15.0,"reps":20},{"w":20.0,"reps":20},{"w":25.0,"reps":10}],"note":""},{"name":"Overhead Press Machine","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":15},{"w":15.0,"reps":7}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":10},{"w":15.0,"reps":6}],"note":""},{"name":"Shrugs","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":12.5,"reps":20}],"note":""}]},{"date":"2025-12-18","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":12},{"w":35.0,"reps":5}],"note":""},{"name":"Rev. Lat Pull","sets":[{"w":25.0,"reps":20},{"w":30.0,"reps":19},{"w":35.0,"reps":9}],"note":""},{"name":"Seated Row","sets":[{"w":20.0,"reps":20},{"w":25.0,"reps":20}],"note":"Can increase 1st ser"},{"name":"Deadlift","sets":[{"w":10.0,"reps":10},{"w":20.0,"reps":10},{"w":30.0,"reps":5}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":10},{"w":15.0,"reps":7}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]},{"date":"2025-12-22","type":"Upper Strength","exercises":[{"name":"Rope Push down","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":12},{"w":10.0,"reps":20}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":20},{"w":15.0,"reps":15},{"w":15.0,"reps":10}],"note":""},{"name":"Overhead Dumbell Extension","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":15},{"w":7.5,"reps":15}],"note":""},{"name":"Incline Dumbell Curl","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":20},{"w":7.5,"reps":20}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":20},{"w":10.0,"reps":20},{"w":10.0,"reps":20}],"note":""},{"name":"Triceps Kickback","sets":[{"w":5.0,"reps":20},{"w":2.5,"reps":20},{"w":2.5,"reps":20}],"note":""},{"name":"Preacher Curl","sets":[{"w":5.0,"reps":20},{"w":7.5,"reps":10}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":20}],"note":""}]},{"date":"2025-12-23","type":"Legs","exercises":[{"name":"Bodyweight Squats","sets":[{"w":0.0,"reps":20},{"w":5.0,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Sitting Leg Press","sets":[{"w":35.0,"reps":20},{"w":40.0,"reps":20},{"w":45.0,"reps":20}],"note":"Can increase"},{"name":"Romanian Deadlift","sets":[{"w":20.0,"reps":10},{"w":10.0,"reps":30},{"w":10.0,"reps":40}],"note":""}]},{"date":"2026-01-08","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":8},{"w":10.0,"reps":8}],"note":"Can increase"},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":15},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":""},{"name":"EZ bar Curl","sets":[{"w":5.0,"reps":15},{"w":5.0,"reps":15},{"w":5.0,"reps":15}],"note":""},{"name":"Skull Scrushers","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":""}]},{"date":"2026-01-09","type":"Upper Strength","exercises":[{"name":"Flat Bench Press","sets":[{"w":14.0,"reps":8},{"w":14.0,"reps":8},{"w":14.0,"reps":6}],"note":""},{"name":"Row","sets":[{"w":20.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""}]},{"date":"2026-01-12","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":3}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":7},{"w":25.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":12},{"w":35.0,"reps":12},{"w":35.0,"reps":12}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":8}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":15},{"w":10.0,"reps":15},{"w":10.0,"reps":8},{"w":7.5,"reps":5}],"note":""}]},{"date":"2026-01-20","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":15.0,"reps":12},{"w":15.0,"reps":12},{"w":15.0,"reps":12}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-01-22","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":7},{"w":20.0,"reps":3}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":"Can in increase"},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":15},{"w":20.0,"reps":15},{"w":20.0,"reps":15}],"note":"Can increase"},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":8},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""}]},{"date":"2026-01-27","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":3}],"note":"Can increase"},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":8},{"w":25.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":12},{"w":35.0,"reps":12},{"w":35.0,"reps":12}],"note":"Can increase"},{"name":"Barell Bicep Curl","sets":[{"w":14.0,"reps":10},{"w":14.0,"reps":10},{"w":14.0,"reps":10}],"note":"Can increase"},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":8},{"w":10.0,"reps":6},{"w":10.0,"reps":6}],"note":""}]},{"date":"2026-01-28","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":"Can increase"},{"name":"Leg Curl","sets":[{"w":15.0,"reps":15},{"w":15.0,"reps":15},{"w":15.0,"reps":15}],"note":"Can increase"},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-01-30","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":6}],"note":"Can increase"},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":12},{"w":5.0,"reps":12},{"w":5.0,"reps":12},{"w":5.0,"reps":12}],"note":"Can increase"},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":"Can try increase"},{"name":"EZ bar Curl","sets":[{"w":10.0,"reps":8},{"w":10.0,"reps":8},{"w":10.0,"reps":8}],"note":""},{"name":"Skull Scrushers","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":"Can add weight"}]},{"date":"2026-04-13","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":5.0,"reps":10},{"w":10.0,"reps":8}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":20.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":8}],"note":""},{"name":"Seated Row","sets":[{"w":15.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":2.5,"reps":10},{"w":2.5,"reps":10},{"w":2.5,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":2.5,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":8}],"note":""}]},{"date":"2026-04-14","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":5.0,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":15},{"w":25.0,"reps":15},{"w":25.0,"reps":7},{"w":20.0,"reps":4}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":6},{"w":0.0,"reps":6},{"w":0.0,"reps":5}],"note":""}]},{"date":"2026-04-15","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":5.0,"reps":20},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""},{"name":"Leg Curl","sets":[{"w":10.0,"reps":15},{"w":10.0,"reps":10},{"w":10.0,"reps":8}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-04-16","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":5.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":8},{"w":5.0,"reps":8},{"w":5.0,"reps":9},{"w":5.0,"reps":9}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"EZ bar Curl","sets":[{"w":0.0,"reps":10},{"w":2.5,"reps":10},{"w":2.5,"reps":10}],"note":""},{"name":"Skull Scrushers","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":8}],"note":""}]},{"date":"2026-04-21","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":5.0,"reps":10},{"w":10.0,"reps":10},{"w":15.0,"reps":10},{"w":20.0,"reps":5}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":8},{"w":25.0,"reps":9}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":8},{"w":25.0,"reps":9}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":5},{"w":20.0,"reps":5}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":15.0,"reps":10},{"w":10.0,"reps":6}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":5}],"note":""}]},{"date":"2026-04-22","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":20.0,"reps":5},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""}]},{"date":"2026-05-04","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":14.0,"reps":5},{"w":14.0,"reps":5}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":20.0,"reps":14},{"w":20.0,"reps":14},{"w":20.0,"reps":14},{"w":20.0,"reps":14}],"note":""}]},{"date":"2026-05-05","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":5.0,"reps":8},{"w":7.5,"reps":8}],"note":""},{"name":"Leg Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-05-09","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":20.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Rope Push down","sets":[{"w":5.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":8}],"note":""}]},{"date":"2026-05-10","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":10.0,"reps":8},{"w":10.0,"reps":8},{"w":10.0,"reps":8},{"w":10.0,"reps":8}],"note":""},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":10},{"w":4.0,"reps":4}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":10}],"note":""},{"name":"EZ bar Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":6}],"note":""}]},{"date":"2026-05-11","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":9}],"note":""},{"name":"Seated Row","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":7.4,"reps":8},{"w":7.4,"reps":8},{"w":7.4,"reps":8}],"note":""},{"name":"Hammer Curl","sets":[{"w":7.5,"reps":14},{"w":7.5,"reps":14},{"w":7.5,"reps":11}],"note":""}]},{"date":"2026-05-13","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":20.0,"reps":10},{"w":20.0,"reps":10},{"w":20.0,"reps":10}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-05-18","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":30.0,"reps":6},{"w":30.0,"reps":7},{"w":30.0,"reps":7}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]},{"date":"2026-05-19","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":15.0,"reps":12},{"w":15.0,"reps":12},{"w":15.0,"reps":12}],"note":""},{"name":"Standing Calf Raises","sets":[{"w":0.0,"reps":20},{"w":0.0,"reps":20},{"w":0.0,"reps":20}],"note":""}]},{"date":"2026-05-20","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":6},{"w":20.0,"reps":6},{"w":20.0,"reps":4}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":10},{"w":25.0,"reps":5},{"w":20.0,"reps":8}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":8},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":5},{"w":5.0,"reps":5},{"w":10.0,"reps":4},{"w":5.0,"reps":6}],"note":""}]},{"date":"2026-05-23","type":"Shoulders + Arms","exercises":[{"name":"Overhead Press Machine","sets":[{"w":20.0,"reps":7},{"w":20.0,"reps":7},{"w":20.0,"reps":7},{"w":20.0,"reps":6}],"note":""},{"name":"Dumbell Lateral Raise","sets":[{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14},{"w":5.0,"reps":14}],"note":""},{"name":"Rear Delt Fly","sets":[{"w":5.0,"reps":14},{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"EZ bar Curl","sets":[{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":8}],"note":""},{"name":"Skull Scrushers","sets":[{"w":5.0,"reps":2},{"w":0.0,"reps":10},{"w":0.0,"reps":10},{"w":0.0,"reps":10}],"note":""}]},{"date":"2026-05-24","type":"Upper Strength","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":5}],"note":""},{"name":"Row","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":8}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""}]},{"date":"2026-05-25","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":30.0,"reps":8},{"w":30.0,"reps":8},{"w":30.0,"reps":8}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":11},{"w":35.0,"reps":11},{"w":35.0,"reps":11}],"note":"Can increase"},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":10}],"note":"Can increase"},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""}]},{"date":"2026-05-26","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":20.0,"reps":12},{"w":20.0,"reps":12},{"w":20.0,"reps":12}],"note":""}]},{"date":"2026-06-03","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":20.0,"reps":8},{"w":20.0,"reps":8},{"w":20.0,"reps":6},{"w":20.0,"reps":4}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":7.5,"reps":10},{"w":7.5,"reps":10},{"w":7.5,"reps":10}],"note":"Can increase"},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":7},{"w":20.0,"reps":3}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":8},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":9},{"w":5.0,"reps":3}],"note":""}]},{"date":"2026-06-04","type":"Legs","exercises":[{"name":"Leg Day Warmup","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Leg Press","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":"Can increase"},{"name":"Lunges","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":20.0,"reps":12},{"w":20.0,"reps":12},{"w":20.0,"reps":12}],"note":"Can increase"}]},{"date":"2026-06-05","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":6},{"w":40.0,"reps":6},{"w":40.0,"reps":6}],"note":"Can increase reps"},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12}],"note":"Pull till upper chest with same weight"},{"name":"Seated Row","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":11},{"w":15.0,"reps":11},{"w":15.0,"reps":9}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":10}],"note":"Can increase"}]},{"date":"2026-06-08","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":6},{"w":40.0,"reps":6}],"note":"Upper hamstrings pain for a while so slipping next sets"},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":12},{"w":30.0,"reps":7},{"w":25.0,"reps":4}],"note":""},{"name":"Seated Row","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":12.5,"reps":12},{"w":12.5,"reps":12},{"w":12.5,"reps":12}],"note":""}]},{"date":"2026-06-10","type":"Legs","exercises":[{"name":"Leg Press","sets":[{"w":50.0,"reps":8},{"w":50.0,"reps":8},{"w":50.0,"reps":8}],"note":""},{"name":"Lunges","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":"Can increase"},{"name":"Leg Curl","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":"Can increase"}]},{"date":"2026-06-15","type":"Back + Biceps","exercises":[{"name":"Deadlift","sets":[{"w":40.0,"reps":6},{"w":40.0,"reps":6}],"note":""},{"name":"Lat Pulldowns","sets":[{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10},{"w":30.0,"reps":10}],"note":""},{"name":"Seated Row","sets":[{"w":40.0,"reps":10},{"w":40.0,"reps":10},{"w":40.0,"reps":6},{"w":20.0,"reps":4}],"note":""}]},{"date":"2026-06-29","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":11},{"w":25.0,"reps":11},{"w":25.0,"reps":11},{"w":25.0,"reps":11}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Hammer Curl","sets":[{"w":10.0,"reps":12},{"w":10.0,"reps":12},{"w":10.0,"reps":12}],"note":""}]},{"date":"2026-06-30","type":"Legs","exercises":[{"name":"Leg Day Warmup","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":"Only squats"},{"name":"Leg Press","sets":[{"w":40.0,"reps":8},{"w":40.0,"reps":6}],"note":""}]},{"date":"2026-07-20","type":"Back + Biceps","exercises":[{"name":"Lat Pulldowns","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":""},{"name":"Seated Row","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Barell Bicep Curl","sets":[{"w":15.0,"reps":8},{"w":15.0,"reps":8},{"w":15.0,"reps":8}],"note":""}]},{"date":"2026-07-21","type":"Legs","exercises":[{"name":"Leg Day Warmup","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""},{"name":"Leg Press","sets":[{"w":35.0,"reps":10},{"w":35.0,"reps":10},{"w":35.0,"reps":10}],"note":""},{"name":"Lunges","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Leg Curl","sets":[{"w":25.0,"reps":12},{"w":25.0,"reps":12},{"w":25.0,"reps":12}],"note":""}]},{"date":"2026-07-22","type":"Chest + Triceps","exercises":[{"name":"Flat Bench Press","sets":[{"w":15.0,"reps":10},{"w":15.0,"reps":10},{"w":15.0,"reps":8},{"w":15.0,"reps":6}],"note":""},{"name":"Incline Dumbbell Press","sets":[{"w":5.0,"reps":10},{"w":5.0,"reps":10},{"w":5.0,"reps":10}],"note":""},{"name":"Pec Deck Fly","sets":[{"w":25.0,"reps":10},{"w":25.0,"reps":10},{"w":25.0,"reps":10}],"note":""},{"name":"Close Grip Bench Press","sets":[{"w":0.0,"reps":10},{"w":0.0,"reps":8},{"w":0.0,"reps":8}],"note":""},{"name":"Rope Push down","sets":[{"w":10.0,"reps":10},{"w":10.0,"reps":10},{"w":10.0,"reps":10}],"note":""}]}],"allExercises":["Arms  (Round  + Inpull  +  Outpull)","Barell Bicep Curl","Bodyweight Squats","Close Grip Bench Press","Concentration Curl","Deadlift","Deadlift Warm Up","Dips","Dumbell Lateral Raise","Dumbell Pullover","EZ bar Curl","Face Pulls","Farmers Hold","Flat Bench Press","Front Plate Raise","Hammer Curl","Hip Thrust","Incline Dumbbell Press","Incline Dumbell Curl","Lat Pulldowns","Leg Curl","Leg Day Warmup","Leg Press","Light Lat Pull Warmup","Lunges","Overhead Dumbell Extension","Overhead Press Machine","Pec Deck Fly","Preacher Curl","Rear Delt Fly","Rev. Lat Pull","Romanian Deadlift","Rope Push down","Row","Seated Calf Raises","Seated Chest Press","Seated Row","Shrugs","Sitting Leg Press","Skull Scrushers","Standing Calf Raises","Step Ups","T-Bar Row","Treadmill 5 Min","Triceps Kickback","Weight","Wrist Curl + Reverse Curl"]};
 const SESS_KEY="ironlog:sessions:v1", PLANS_KEY="ironlog:plans:v1", CLOUD_KEY="ironlog:jsonbin:v1";
+const SYNC_KEY="ironlog:github-sync:v1", SYNC_META_KEY="ironlog:sync-meta:v1", TOMB_KEY="ironlog:tombstones:v1",
+  DELETED_PLANS_KEY="ironlog:deleted-plans:v1", BACKUP_KEY="ironlog:local-backups:v1";
 const $=s=>document.querySelector(s);
 const SCROLLER=document.getElementById("scroller");
 const PALETTE=["#2A9D8F","#E9C46A","#8367C7","#E76F51","#4A90D9","#F4A261","#83C25B","#C9CED6","#D65DB1","#5AC8FA","#B5651D","#9FB233"];
@@ -621,8 +623,8 @@ const DEFAULT_TYPES=[["Legs","#2A9D8F"],["Back + Biceps","#E9C46A"],["Chest + Tr
 function defaultPlans(){ return DEFAULT_TYPES.map(([name,color])=>({name,color,
   exercises:(SEED.templates[name]||[]).map(e=>({name:e.name,target:e.target||""}))})); }
 
-let state={sessions:[],plans:[],draft:null,cloud:{key:"",bin:""}}; let activeTab="log"; let progMetric="top"; let progExercise=null;
-let cloudTimer=null;
+let state={sessions:[],plans:[],draft:null,sync:{token:"",repo:""},syncMeta:{},tombstones:[],deletedPlans:[]}; let activeTab="log"; let progMetric="top"; let progExercise=null;
+
 let justAdded=null;               // {i,j,focus} consumed by renderExs
 const openPlans=new WeakSet();    // expanded day editors (survive reorder/rename)
 let progPts=[];                   // current chart points (for scrubbing)
@@ -1066,7 +1068,9 @@ const syncSave=()=>{ $("#saveBtn").disabled=!draftHasData(); };
 function saveSession(){
   if(!draftHasData())return;
   const editing=!!state.draft.editingId;
+  const prevSession=editing?state.sessions.find(x=>x.id===state.draft.editingId):null;
   const clean={id:state.draft.editingId||uid(),date:state.draft.date,type:state.draft.type,
+    createdAt:(prevSession&&prevSession.createdAt)||new Date().toISOString(),updatedAt:new Date().toISOString(),
     exercises:state.draft.exercises.map(e=>({name:e.name,target:e.target,
       sets:e.sets.filter(s=>(s.w!==""&&s.w!=null)||(s.reps!==""&&s.reps!=null)).map(s=>({w:toNum(s.w),reps:toNum(s.reps)})),
       note:e.note})).filter(e=>e.sets.length||state.draft.type==="Rest Day")};
@@ -1125,7 +1129,7 @@ function renderHistory(){ refreshSub();
   box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{e.stopPropagation();editSession(b.dataset.edit);});
   box.querySelectorAll("[data-del]").forEach(b=>b.onclick=async e=>{e.stopPropagation();
     if(!(await confirmSheet({title:"Delete this session?",message:"This can't be undone.",confirmLabel:"Delete Session",destructive:true})))return;
-    state.sessions=state.sessions.filter(x=>x.id!==b.dataset.del);store.set(SESS_KEY,state.sessions);renderHistory();renderStats();maybeCloud();});
+    recordTombstone(b.dataset.del);state.sessions=state.sessions.filter(x=>x.id!==b.dataset.del);store.set(SESS_KEY,state.sessions);renderHistory();renderStats();maybeCloud();});
 }
 
 // ================= Stats =================
@@ -1370,7 +1374,7 @@ function importJSON(file){
       if(!arr.length)throw new Error("empty"); }
     catch(e){ noticeSheet("Can't restore this file","That file isn't a valid Iron Log backup."); return; }
     if(!(await confirmSheet({title:`Restore ${arr.length} sessions?`,message:"This replaces everything currently in the app.",confirmLabel:"Restore",destructive:true})))return;
-    state.sessions=arr;store.set(SESS_KEY,state.sessions);progExercise=null;renderChips();renderHistory();renderStats();renderDays();maybeCloud();toast("Data restored");
+    snapshotLocal("pre-import");const keepIds=new Set(arr.map(x=>x.id));state.sessions.forEach(x=>{if(!keepIds.has(x.id))recordTombstone(x.id);});arr.forEach(x=>{x.updatedAt=new Date().toISOString();});state.sessions=arr;store.set(SESS_KEY,state.sessions);progExercise=null;renderChips();renderHistory();renderStats();renderDays();maybeCloud();toast("Data restored");
   };
   r.readAsText(file);
 }
@@ -1385,44 +1389,376 @@ function exportCSV(){
 function seedFromImport(){ return (SEED.history||[]).map(s=>({id:uid(),date:s.date,type:s.type,
   exercises:(s.exercises||[]).map(e=>({name:e.name,target:"",sets:(e.sets||[]).map(st=>({w:st.w,reps:st.reps})),note:e.note||""}))})); }
 
-function cloudStatus(msg,err){ const el=$("#cloudStatus"); if(!el)return; el.textContent=msg; el.style.color=err?"var(--red)":"var(--green)"; }
-function cloudConfigured(){ return !!(state.cloud.key&&state.cloud.bin); }
-function maybeCloud(){ if(!cloudConfigured())return; clearTimeout(cloudTimer); cloudTimer=setTimeout(()=>cloudPush(true),1500); }
-async function cloudPush(silent){
-  const key=(state.cloud.key||"").trim();
-  if(!key){ if(!silent)noticeSheet("Cloud backup isn't set up","Enter your JSONBin master key first."); return; }
-  const payload={sessions:state.sessions,plans:state.plans,updated:new Date().toISOString()};
-  cloudStatus("Backing up…");
-  try{
-    let binId=(state.cloud.bin||"").trim(), res;
-    if(!binId){
-      res=await fetch("https://api.jsonbin.io/v3/b",{method:"POST",
-        headers:{"Content-Type":"application/json","X-Master-Key":key,"X-Bin-Private":"true","X-Bin-Name":"Iron Log"},body:JSON.stringify(payload)});
-      if(!res.ok)throw new Error("HTTP "+res.status);
-      const data=await res.json(); binId=data.metadata.id; state.cloud.bin=binId; store.set(CLOUD_KEY,state.cloud);
-      const bi=$("#cloudBin"); if(bi)bi.value=binId;
-    } else {
-      res=await fetch("https://api.jsonbin.io/v3/b/"+binId,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":key},body:JSON.stringify(payload)});
-      if(!res.ok)throw new Error("HTTP "+res.status);
-    }
-    cloudStatus("Backed up "+new Date().toLocaleTimeString());
-  }catch(e){ cloudStatus("Backup failed: "+e.message+" (check key / connection)",true); }
+// ================= GitHub sync =================
+// Local-first: localStorage stays the instant/offline copy. When a GitHub
+// token is configured, sessions + routine sync in the background to a
+// private data repo (data/sessions-YYYY.json, data/plans.json,
+// data/meta.json). First sync is upload/merge-only with verification;
+// session sync is always a union merge by id, never a replace, so a
+// stale or empty remote can never wipe this device's history. Muse
+// edits the routine by committing data/plans.json (bump revision,
+// stamp updatedAt on changed plans); the app pulls it on open.
+
+// === SYNC CORE START === (pure functions; extracted by tests)
+function syncCanonical(v){
+  if(v===null||typeof v!=="object")return JSON.stringify(v);
+  if(Array.isArray(v))return "["+v.map(syncCanonical).join(",")+"]";
+  return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+syncCanonical(v[k])).join(",")+"}";
 }
-async function cloudPull(){
-  const key=(state.cloud.key||"").trim(), binId=(state.cloud.bin||"").trim();
-  if(!key||!binId){ noticeSheet("Cloud backup isn't set up","Enter your master key and bin ID first."); return; }
-  cloudStatus("Fetching…");
+function syncHash(v){
+  const s=typeof v==="string"?v:syncCanonical(v);
+  let h=0x811c9dc5;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+  return h.toString(16).padStart(8,"0")+"-"+s.length;
+}
+function parseRepoSpec(spec){
+  const m=/^\s*([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:@([A-Za-z0-9_.\/-]+))?\s*$/.exec(spec||"");
+  if(!m)return null;
+  return {owner:m[1],repo:m[2],branch:m[3]||"main"};
+}
+const syncValidSession=s=>!!(s&&typeof s.id==="string"&&s.id&&typeof s.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&typeof s.type==="string"&&Array.isArray(s.exercises));
+const syncValidPlan=p=>!!(p&&typeof p.name==="string"&&p.name&&Array.isArray(p.exercises));
+const sessionSignature=s=>syncCanonical({date:s.date,type:s.type,exercises:s.exercises});
+function mergeTombstones(a,b){
+  const map=new Map();
+  [...(a||[]),...(b||[])].forEach(t=>{
+    if(!t||typeof t.id!=="string"||typeof t.deletedAt!=="string")return;
+    const prev=map.get(t.id);
+    if(!prev||t.deletedAt>prev.deletedAt)map.set(t.id,{id:t.id,deletedAt:t.deletedAt});
+  });
+  return [...map.values()].sort((x,y)=>x.id<y.id?-1:1);
+}
+function mergeSessions(local,remote,tombstones){
+  const byId=new Map();
+  const consider=s=>{
+    if(!syncValidSession(s))return;
+    const prev=byId.get(s.id);
+    if(!prev){ byId.set(s.id,s); return; }
+    const a=prev.updatedAt||"", b=s.updatedAt||"";
+    if(b>a)byId.set(s.id,s);
+    // Equal/missing timestamps: keep the first seen. Callers pass local
+    // first, so this device wins ties and remote never silently replaces.
+  };
+  (local||[]).forEach(consider);
+  (remote||[]).forEach(consider);
+  let sessions=[...byId.values()];
+  // Dedupe identical copies under different ids (e.g. seed history on a
+  // fresh install vs the real synced copy). Only when at least one copy
+  // has no updatedAt, so two intentionally identical logged workouts
+  // (both stamped) are both kept.
+  const bySig=new Map();
+  sessions.forEach(s=>{
+    const sig=sessionSignature(s), prev=bySig.get(sig);
+    if(!prev){ bySig.set(sig,s); return; }
+    if(!prev.updatedAt&&!s.updatedAt){ /* keep first */ }
+    else if(!prev.updatedAt&&s.updatedAt){ bySig.set(sig,s); }
+    else if(prev.updatedAt&&s.updatedAt){ bySig.set(sig+"|"+s.id,s); }
+    // prev stamped, s not: keep prev
+  });
+  sessions=[...bySig.values()];
+  const tombs=mergeTombstones(tombstones,[]);
+  const tombById=new Map(tombs.map(t=>[t.id,t.deletedAt]));
+  sessions=sessions.filter(s=>{
+    const deletedAt=tombById.get(s.id);
+    if(!deletedAt)return true;
+    return (s.updatedAt||"")>deletedAt; // edited after deletion: keep
+  });
+  const keptIds=new Set(sessions.map(s=>s.id));
+  const keptTombs=tombs.filter(t=>!keptIds.has(t.id));
+  sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1));
+  return {sessions,tombstones:keptTombs};
+}
+function stripPlan(p){
+  return {id:p.id||"",name:p.name,color:p.color||"#8E8E93",
+    exercises:(p.exercises||[]).map(e=>({name:e.name||"",target:e.target||""}))};
+}
+const plansHash=plans=>syncHash((plans||[]).map(stripPlan));
+function mergePlans(localPlans,remoteWrapper,meta){
+  const local=(localPlans||[]).filter(syncValidPlan);
+  if(!remoteWrapper||!Array.isArray(remoteWrapper.plans)||!remoteWrapper.plans.length){
+    return {plans:local,revision:(meta&&meta.plansRevision)||0,acceptedRemote:false};
+  }
+  const remote=remoteWrapper.plans.filter(syncValidPlan);
+  const remoteRev=remoteWrapper.revision||0;
+  const knownRev=(meta&&meta.plansRevision)||0;
+  if(!local.length)return {plans:remote,revision:remoteRev,acceptedRemote:true};
+  if(remoteRev<=knownRev)return {plans:local,revision:knownRev,acceptedRemote:false};
+  const localClean=meta&&meta.plansHash&&plansHash(local)===meta.plansHash;
+  if(localClean)return {plans:remote,revision:remoteRev,acceptedRemote:true};
+  // Both sides changed: merge per plan id (fallback name), newer
+  // updatedAt wins, remote order first, local-only plans appended.
+  const keyOf=p=>p.id||("name:"+p.name);
+  const localByKey=new Map(local.map(p=>[keyOf(p),p]));
+  const deleted=new Map((remoteWrapper.deletedPlans||[]).map(d=>[(d.id||("name:"+d.name)),d.deletedAt||""]));
+  const out=[], seen=new Set();
+  remote.forEach(rp=>{
+    const k=keyOf(rp); seen.add(k);
+    const lp=localByKey.get(k);
+    let winner=rp;
+    if(lp&&(lp.updatedAt||"")>(rp.updatedAt||""))winner=lp;
+    const deletedAt=deleted.get(k);
+    if(deletedAt&&(winner.updatedAt||"")<=deletedAt)return;
+    out.push(winner);
+  });
+  local.forEach(lp=>{
+    const k=keyOf(lp);
+    if(seen.has(k))return;
+    const deletedAt=deleted.get(k);
+    if(deletedAt&&(lp.updatedAt||"")<=deletedAt)return;
+    out.push(lp);
+  });
+  return {plans:out.length?out:local,revision:remoteRev,acceptedRemote:false,merged:true};
+}
+// === SYNC CORE END ===
+
+const SYNC_DEFAULT_REPO="sushantkalamani/iron-log-data";
+let syncTimer=null, syncInFlight=false, syncQueued=false, lastSyncAttempt=0;
+
+function cloudStatus(msg,err){ const el=$("#cloudStatus"); if(!el)return; el.textContent=msg; el.style.color=err?"var(--red)":"var(--green)"; }
+function syncConfigured(){ return !!(state.sync&&state.sync.token&&parseRepoSpec(state.sync.repo)); }
+function saveSyncConfig(){ store.set(SYNC_KEY,state.sync); }
+function saveSyncMeta(){ store.set(SYNC_META_KEY,state.syncMeta); }
+function snapshotLocal(reason){
   try{
-    const res=await fetch("https://api.jsonbin.io/v3/b/"+binId+"/latest",{headers:{"X-Master-Key":key}});
-    if(!res.ok)throw new Error("HTTP "+res.status);
-    const data=await res.json(); const rec=data.record;
-    if(!rec||!Array.isArray(rec.sessions))throw new Error("this bin has no Iron Log data");
-    if(!(await confirmSheet({title:"Replace this device's data?",message:`The cloud copy has ${rec.sessions.length} sessions.`,confirmLabel:"Replace",destructive:true}))){ cloudStatus(""); return; }
-    state.sessions=rec.sessions; store.set(SESS_KEY,state.sessions);
-    if(Array.isArray(rec.plans)&&rec.plans.length){ state.plans=rec.plans; store.set(PLANS_KEY,state.plans); }
-    progExercise=null; renderChips(); renderHistory(); renderStats(); renderDays();
-    cloudStatus("Pulled from cloud "+new Date().toLocaleTimeString());
-  }catch(e){ cloudStatus("Pull failed: "+e.message,true); }
+    const snaps=store.get(BACKUP_KEY)||[];
+    snaps.push({at:new Date().toISOString(),reason,sessions:state.sessions,plans:state.plans});
+    while(snaps.length>3)snaps.shift();
+    store.set(BACKUP_KEY,snaps);
+  }catch(e){ /* snapshot is best-effort; never block logging */ }
+}
+function recordTombstone(id){
+  if(!id)return;
+  state.tombstones=mergeTombstones(state.tombstones,[{id,deletedAt:new Date().toISOString()}]);
+  store.set(TOMB_KEY,state.tombstones);
+}
+function touchPlan(plan){ if(plan)plan.updatedAt=new Date().toISOString(); }
+function recordDeletedPlan(plan){
+  if(!plan)return;
+  state.deletedPlans=mergeTombstones(state.deletedPlans,
+    [{id:plan.id||("name:"+plan.name),deletedAt:new Date().toISOString()}])
+    .map(t=>({id:t.id.startsWith("name:")?"":t.id,name:t.id.startsWith("name:")?t.id.slice(5):plan.name,deletedAt:t.deletedAt}));
+  store.set(DELETED_PLANS_KEY,state.deletedPlans);
+}
+function normalizePlans(plans){
+  return (plans||[]).filter(syncValidPlan).map(p=>({
+    id:p.id||uid(),name:p.name,color:p.color||"#8E8E93",
+    exercises:p.exercises.map(e=>({name:e.name||"",target:e.target||""})),
+    ...(p.updatedAt?{updatedAt:p.updatedAt}:{})
+  }));
+}
+function scheduleSync(){
+  if(!syncConfigured())return;
+  state.syncMeta.dirty=true; saveSyncMeta();
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncNow(false),4000);
+}
+const maybeCloud=scheduleSync; // existing call sites
+
+const b64encodeUtf8=s=>{ const bytes=new TextEncoder().encode(s); let bin="";
+  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(bin); };
+const b64decodeUtf8=b64=>{ const bin=atob(String(b64||"").replace(/\s/g,""));
+  const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes); };
+
+async function ghRequest(spec,path,opts={}){
+  const res=await fetch("https://api.github.com/repos/"+spec.owner+"/"+spec.repo+"/"+path,{
+    ...opts,
+    headers:{Authorization:"Bearer "+state.sync.token,Accept:"application/vnd.github+json",
+      "X-GitHub-Api-Version":"2022-11-28",...(opts.headers||{})}
+  });
+  const expiry=res.headers.get("github-authentication-token-expiration");
+  if(expiry){ state.syncMeta.tokenExpiresAt=expiry; saveSyncMeta(); }
+  return res;
+}
+async function ghGetFile(spec,path){
+  const res=await ghRequest(spec,"contents/"+path+"?ref="+encodeURIComponent(spec.branch));
+  if(res.status===404)return null;
+  if(res.status===401||res.status===403)throw new Error("GitHub token rejected — check it has Contents access to "+spec.owner+"/"+spec.repo);
+  if(!res.ok)throw new Error("GitHub HTTP "+res.status+" reading "+path);
+  const data=await res.json();
+  let parsed=null;
+  try{ parsed=JSON.parse(b64decodeUtf8(data.content)); }catch(e){ throw new Error(path+" in the data repo is not valid JSON"); }
+  return {data:parsed,sha:data.sha};
+}
+async function ghPutFile(spec,path,obj,sha,message){
+  const body={message,branch:spec.branch,content:b64encodeUtf8(JSON.stringify(obj,null,2)+"\n")};
+  if(sha)body.sha=sha;
+  const res=await ghRequest(spec,"contents/"+path,{method:"PUT",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(res.status===409)throw Object.assign(new Error("conflict"),{syncConflict:true});
+  if(res.status===401||res.status===403)throw new Error("GitHub token rejected — check it has Contents write access to "+spec.owner+"/"+spec.repo);
+  if(!res.ok)throw new Error("GitHub HTTP "+res.status+" writing "+path);
+  const data=await res.json();
+  return data.content&&data.content.sha;
+}
+
+async function syncNow(manual,attempt=0){
+  if(!syncConfigured()){
+    if(manual)noticeSheet("GitHub sync isn't set up","Paste a fine-grained GitHub token for the data repo first.");
+    return;
+  }
+  if(syncInFlight){ syncQueued=true; return; }
+  syncInFlight=true; lastSyncAttempt=Date.now();
+  const spec=parseRepoSpec(state.sync.repo);
+  const repoSpec=spec.owner+"/"+spec.repo+"@"+spec.branch;
+  if(state.syncMeta.repoSpec!==repoSpec){
+    state.syncMeta={...state.syncMeta,repoSpec,verified:false,plansRevision:0,plansHash:"",dirty:true};
+    saveSyncMeta();
+  }
+  cloudStatus("Syncing…");
+  try{
+    // Fetch remote state.
+    const [metaFile,plansFile]=await Promise.all([
+      ghGetFile(spec,"data/meta.json"), ghGetFile(spec,"data/plans.json")]);
+    const remoteMeta=metaFile?metaFile.data:{};
+    const localYears=[...new Set(state.sessions.map(s=>s.date.slice(0,4)))];
+    const years=[...new Set([...(remoteMeta.years||[]),...localYears])].sort();
+    const yearFiles={};
+    for(const y of years)yearFiles[y]=await ghGetFile(spec,"data/sessions-"+y+".json");
+    const remoteSessions=years.flatMap(y=>{
+      const f=yearFiles[y];
+      return f&&Array.isArray(f.data.sessions)?f.data.sessions:[];
+    });
+    const allTombs=mergeTombstones(state.tombstones,remoteMeta.tombstones||[]);
+    const merged=mergeSessions(state.sessions,remoteSessions,allTombs);
+
+    // Routine: first sync keeps this device's routine unless it is
+    // still the untouched defaults (fresh install), in which case the
+    // synced routine wins. Later syncs use revision/merge rules.
+    let plansResult;
+    const localPlans=normalizePlans(state.plans);
+    if(!state.syncMeta.verified&&plansFile){
+      const localIsDefault=plansHash(localPlans)===plansHash(normalizePlans(defaultPlans()));
+      plansResult=localIsDefault
+        ? {plans:normalizePlans(plansFile.data.plans||[]),revision:plansFile.data.revision||0,acceptedRemote:true}
+        : {plans:localPlans,revision:plansFile.data.revision||0,acceptedRemote:false};
+    }else{
+      plansResult=mergePlans(localPlans,plansFile?plansFile.data:null,state.syncMeta);
+      plansResult.plans=normalizePlans(plansResult.plans);
+    }
+
+    // Apply merged state locally (snapshot first; union merge only).
+    const sessionsChanged=syncHash(merged.sessions)!==syncHash(state.sessions);
+    const plansChanged=plansHash(plansResult.plans)!==plansHash(state.plans);
+    if(sessionsChanged||plansChanged||!state.syncMeta.verified)snapshotLocal("pre-sync-merge");
+    state.sessions=merged.sessions; store.set(SESS_KEY,state.sessions);
+    state.plans=plansResult.plans; store.set(PLANS_KEY,state.plans);
+    state.tombstones=merged.tombstones; store.set(TOMB_KEY,state.tombstones);
+    if(sessionsChanged||plansChanged){
+      renderChips(); renderHistory(); renderStats(); renderDays();
+      if(state.draft&&!state.draft.editingId&&!draftHasData()&&state.draft.type&&planByName(state.draft.type)){
+        loadTemplate(state.draft.type);
+      }
+    }
+
+    // Push changed files: session years, then plans, then meta last.
+    const now=new Date().toISOString();
+    const mergedYears=[...new Set(merged.sessions.map(s=>s.date.slice(0,4)))].sort();
+    for(const y of mergedYears){
+      const payload={version:1,year:+y,sessions:merged.sessions.filter(s=>s.date.startsWith(y+"-"))};
+      const existing=yearFiles[y];
+      if(existing&&syncCanonical(existing.data.sessions||[])===syncCanonical(payload.sessions))continue;
+      await ghPutFile(spec,"data/sessions-"+y+".json",payload,existing?existing.sha:null,
+        "Iron Log sync: sessions "+y+" ("+payload.sessions.length+")");
+    }
+    const plansRevision=(plansResult.revision||0)+
+      ((!plansFile||plansHash(plansResult.plans)!==plansHash(plansFile.data.plans||[]))?1:0);
+    const plansWrapper={version:1,revision:plansRevision,updatedAt:now,updatedBy:"iron-log",
+      plans:plansResult.plans,deletedPlans:state.deletedPlans||[]};
+    if(!plansFile||syncCanonical({...plansFile.data,updatedAt:"",updatedBy:""})!==
+        syncCanonical({...plansWrapper,updatedAt:"",updatedBy:""})){
+      await ghPutFile(spec,"data/plans.json",plansWrapper,plansFile?plansFile.sha:null,
+        "Iron Log sync: routine rev "+plansRevision);
+    }
+    const sessionsHash=syncHash(merged.sessions);
+    const metaPayload={version:1,updatedAt:now,years:mergedYears,
+      sessionCount:merged.sessions.length,sessionsHash,plansRevision,
+      tombstones:merged.tombstones};
+    if(!metaFile||syncCanonical({...metaFile.data,updatedAt:""})!==
+        syncCanonical({...metaPayload,updatedAt:""})){
+      await ghPutFile(spec,"data/meta.json",metaPayload,metaFile?metaFile.sha:null,
+        "Iron Log sync: "+merged.sessions.length+" sessions");
+    }
+
+    // Verify by re-reading: count + hash must match what we merged.
+    const verifyMeta=await ghGetFile(spec,"data/meta.json");
+    if(!verifyMeta||verifyMeta.data.sessionCount!==merged.sessions.length||
+       verifyMeta.data.sessionsHash!==sessionsHash){
+      throw new Error("sync verification failed — local data is untouched, will retry");
+    }
+    state.syncMeta={...state.syncMeta,verified:true,dirty:false,lastSyncAt:now,
+      lastVerifiedAt:now,sessionCount:merged.sessions.length,sessionsHash,
+      plansRevision,plansHash:plansHash(plansResult.plans),lastError:""};
+    saveSyncMeta();
+    let msg="Synced "+new Date().toLocaleTimeString()+" · "+merged.sessions.length+" sessions · verified";
+    if(state.syncMeta.tokenExpiresAt){
+      const days=Math.round((new Date(state.syncMeta.tokenExpiresAt)-Date.now())/86400000);
+      if(days>=0&&days<30)msg+=" · token expires in "+days+"d";
+    }
+    cloudStatus(msg);
+  }catch(e){
+    if(e.syncConflict&&attempt<2){
+      syncInFlight=false;
+      return syncNow(manual,attempt+1); // refetch + re-merge
+    }
+    state.syncMeta.dirty=true; state.syncMeta.lastError=e.message; saveSyncMeta();
+    cloudStatus("Sync failed: "+e.message+" — your local data is safe and sync will retry.",true);
+    if(manual&&/token rejected/.test(e.message))noticeSheet("GitHub sync failed",e.message);
+  }finally{
+    syncInFlight=false;
+    if(syncQueued){ syncQueued=false; scheduleSync(); }
+  }
+}
+
+async function pullRoutine(manual){
+  if(!syncConfigured()){
+    if(manual)noticeSheet("GitHub sync isn't set up","Paste a fine-grained GitHub token for the data repo first.");
+    return;
+  }
+  const spec=parseRepoSpec(state.sync.repo);
+  cloudStatus("Checking routine…");
+  try{
+    const plansFile=await ghGetFile(spec,"data/plans.json");
+    if(!plansFile){ cloudStatus("No synced routine yet — tap Sync Now first.",true); return; }
+    const remoteRev=plansFile.data.revision||0;
+    if(remoteRev<=(state.syncMeta.plansRevision||0)){
+      cloudStatus("Routine is up to date · rev "+remoteRev); return;
+    }
+    if(state.syncMeta.plansHash&&plansHash(state.plans)!==state.syncMeta.plansHash){
+      cloudStatus("You have unsynced routine changes — tap Sync Now first.",true); return;
+    }
+    snapshotLocal("pre-routine-pull");
+    state.plans=normalizePlans(plansFile.data.plans||[]);
+    store.set(PLANS_KEY,state.plans);
+    state.syncMeta.plansRevision=remoteRev;
+    state.syncMeta.plansHash=plansHash(state.plans);
+    saveSyncMeta();
+    renderChips(); renderDays(); renderHistory(); renderStats();
+    if(state.draft&&!state.draft.editingId&&!draftHasData()&&state.draft.type&&planByName(state.draft.type)){
+      loadTemplate(state.draft.type);
+    }
+    cloudStatus("Routine updated · rev "+remoteRev);
+    if(manual)toast("Routine updated");
+  }catch(e){
+    cloudStatus("Routine pull failed: "+e.message,true);
+  }
+}
+
+function initSync(){
+  if(state.syncMeta.lastSyncAt&&state.syncMeta.verified){
+    cloudStatus("Synced "+new Date(state.syncMeta.lastSyncAt).toLocaleString()+
+      " · "+(state.syncMeta.sessionCount??state.sessions.length)+" sessions · verified");
+  }else if(syncConfigured()){
+    cloudStatus("GitHub sync is set up but not verified yet — tap Sync Now.");
+  }
+  if(!syncConfigured())return;
+  setTimeout(()=>syncNow(false),1200);
+  window.addEventListener("online",()=>scheduleSync());
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="visible"&&Date.now()-lastSyncAttempt>60000)syncNow(false);
+    if(document.visibilityState==="hidden"&&state.syncMeta.dirty)syncNow(false);
+  });
 }
 
 // ================= Days =================
@@ -1468,34 +1804,34 @@ function renderDays(){ refreshSub();
     </div>`;}).join("")+`</div><button type="button" class="btn btn-tinted btn-block add-day" id="addDayBtn">${ICON_PLUS}<span>Add Day</span></button>`;
   box.querySelectorAll(".dayname").forEach(inp=>{ inp.onchange=()=>{ const pi=+inp.dataset.pi; const oldN=state.plans[pi].name; const newN=inp.value.trim()||oldN;
     if(newN!==oldN && planNames().includes(newN)){ noticeSheet("Name already used","A day with that name already exists."); inp.value=oldN; return; }
-    state.plans[pi].name=newN; state.sessions.forEach(s=>{ if(s.type===oldN)s.type=newN; });
+    state.plans[pi].name=newN; touchPlan(state.plans[pi]); state.sessions.forEach(s=>{ if(s.type===oldN){s.type=newN;s.updatedAt=new Date().toISOString();} });
     store.set(SESS_KEY,state.sessions); savePlans(); renderChips(); maybeCloud();
     const lbl=inp.closest(".daycard").querySelector(".dname"); if(lbl)lbl.textContent=newN; }; });
-  box.querySelectorAll(".sw").forEach(sw=>{ sw.onclick=()=>{ const pi=+sw.dataset.pi; state.plans[pi].color=sw.dataset.color; savePlans(); renderDays(); renderChips(); maybeCloud(); };
+  box.querySelectorAll(".sw").forEach(sw=>{ sw.onclick=()=>{ const pi=+sw.dataset.pi; state.plans[pi].color=sw.dataset.color; touchPlan(state.plans[pi]); savePlans(); renderDays(); renderChips(); maybeCloud(); };
     sw.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); sw.click(); } }; });
   box.querySelectorAll(".dexname,.dextarget").forEach(inp=>{ inp.onchange=()=>{ const pi=+inp.dataset.pi,ei=+inp.dataset.ei;
-    state.plans[pi].exercises[ei][inp.dataset.f]=inp.value; savePlans(); maybeCloud(); }; });
+    state.plans[pi].exercises[ei][inp.dataset.f]=inp.value; touchPlan(state.plans[pi]); savePlans(); maybeCloud(); }; });
   box.querySelectorAll("[data-moveday]").forEach(b=>b.onclick=()=>{ const[pi,dir]=b.dataset.moveday.split(":").map(Number);
-    if(moveItem(state.plans,pi,pi+dir)){ savePlans(); renderDays(); renderChips(); maybeCloud(); } });
+    if(moveItem(state.plans,pi,pi+dir)){ touchPlan(state.plans[pi+dir]); savePlans(); renderDays(); renderChips(); maybeCloud(); } });
   box.querySelectorAll("[data-movedex]").forEach(b=>b.onclick=()=>{ const[pi,ei,dir]=b.dataset.movedex.split(":").map(Number);
-    if(moveItem(state.plans[pi].exercises,ei,ei+dir)){ savePlans(); renderDays(); maybeCloud(); } });
+    if(moveItem(state.plans[pi].exercises,ei,ei+dir)){ touchPlan(state.plans[pi]); savePlans(); renderDays(); maybeCloud(); } });
   box.querySelectorAll("[data-rmdex]").forEach(b=>b.onclick=()=>{ const[pi,ei]=b.dataset.rmdex.split(":").map(Number);
     const plan=state.plans[pi], removed=plan.exercises[ei];
-    plan.exercises.splice(ei,1); savePlans(); renderDays(); maybeCloud();
-    toast(`Removed ${removed.name||"exercise"}`,{action:{label:"Undo",onClick:()=>{ plan.exercises.splice(Math.min(ei,plan.exercises.length),0,removed); savePlans(); renderDays(); maybeCloud(); }}}); });
-  box.querySelectorAll("[data-adddex]").forEach(b=>b.onclick=()=>{ const pi=+b.dataset.adddex; state.plans[pi].exercises.push({name:"",target:""}); savePlans(); renderDays();
+    plan.exercises.splice(ei,1); touchPlan(plan); savePlans(); renderDays(); maybeCloud();
+    toast(`Removed ${removed.name||"exercise"}`,{action:{label:"Undo",onClick:()=>{ plan.exercises.splice(Math.min(ei,plan.exercises.length),0,removed); touchPlan(plan); savePlans(); renderDays(); maybeCloud(); }}}); });
+  box.querySelectorAll("[data-adddex]").forEach(b=>b.onclick=()=>{ const pi=+b.dataset.adddex; state.plans[pi].exercises.push({name:"",target:""}); touchPlan(state.plans[pi]); savePlans(); renderDays(); maybeCloud();
     const cards=box.querySelectorAll(".daycard"); const inputs=cards[pi]?cards[pi].querySelectorAll(".dexname"):[]; if(inputs.length)inputs[inputs.length-1].focus(); });
   box.querySelectorAll("[data-rmday]").forEach(b=>b.onclick=async()=>{ const pi=+b.dataset.rmday;
     if(!(await confirmSheet({title:`Delete "${state.plans[pi].name}"?`,message:"Past sessions of this type stay in your history.",confirmLabel:"Delete Day",destructive:true})))return;
-    state.plans.splice(pi,1); savePlans(); renderDays(); renderChips(); maybeCloud(); });
+    recordDeletedPlan(state.plans[pi]); state.plans.splice(pi,1); savePlans(); renderDays(); renderChips(); maybeCloud(); });
   box.querySelectorAll("[data-toggleday]").forEach(b=>b.onclick=()=>{
     const p=state.plans[+b.dataset.toggleday], card=b.closest(".daycard"), body=card.querySelector(".daybody");
     const open=!openPlans.has(p); if(open)openPlans.add(p); else openPlans.delete(p);
     card.classList.toggle("open",open); b.setAttribute("aria-expanded",String(open)); body.inert=!open;
   });
   const ad=$("#addDayBtn"); if(ad)ad.onclick=()=>{ let n=1,base="New Day"; while(planNames().includes(n===1?base:base+" "+n))n++;
-    state.plans.push({name:n===1?base:base+" "+n,color:PALETTE[state.plans.length%PALETTE.length],exercises:[]});
-    openPlans.add(state.plans[state.plans.length-1]); savePlans(); renderDays(); renderChips(); };
+    state.plans.push({id:uid(),name:n===1?base:base+" "+n,color:PALETTE[state.plans.length%PALETTE.length],exercises:[],updatedAt:new Date().toISOString()});
+    openPlans.add(state.plans[state.plans.length-1]); savePlans(); renderDays(); renderChips(); maybeCloud(); };
 }
 
 // ================= Shell =================
@@ -1527,7 +1863,10 @@ function init(){
   document.addEventListener("touchstart",()=>{},{passive:true});
   $("#exlist").innerHTML=(SEED.allExercises||[]).map(e=>`<option value="${escapeHtml(e)}">`).join("");
   state.plans=store.get(PLANS_KEY); if(!state.plans||!state.plans.length){ state.plans=defaultPlans(); store.set(PLANS_KEY,state.plans); }
-  state.cloud=store.get(CLOUD_KEY)||{key:"",bin:""};
+  state.sync=store.get(SYNC_KEY)||{token:"",repo:""};
+  state.syncMeta=store.get(SYNC_META_KEY)||{};
+  state.tombstones=store.get(TOMB_KEY)||[];
+  state.deletedPlans=store.get(DELETED_PLANS_KEY)||[];
   let loaded=store.get(SESS_KEY); if(!loaded){ loaded=seedFromImport(); store.set(SESS_KEY,loaded); }
   state.sessions=loaded; state.draft=newDraft();
   if(navigator.storage&&navigator.storage.persist){ try{ navigator.storage.persist(); }catch(e){} }
@@ -1542,12 +1881,17 @@ function init(){
   $("#restoreBtn").onclick=()=>$("#restoreFile").click();
   $("#restoreFile").onchange=e=>{ if(e.target.files[0])importJSON(e.target.files[0]); e.target.value=""; };
   $("#resetBtn").onclick=async()=>{ if(!(await confirmSheet({title:"Reset to imported data?",message:"Every session on this device is replaced with the original imported history.",confirmLabel:"Reset",destructive:true})))return;
-    state.sessions=seedFromImport(); store.set(SESS_KEY,state.sessions); progExercise=null; renderChips(); renderHistory(); renderStats(); maybeCloud(); toast("Reset to imported data"); };
+    snapshotLocal("pre-reset"); state.sessions.forEach(x=>recordTombstone(x.id));
+    state.sessions=seedFromImport(); state.sessions.forEach(x=>{x.updatedAt=new Date().toISOString();});
+    store.set(SESS_KEY,state.sessions); progExercise=null; renderChips(); renderHistory(); renderStats(); maybeCloud(); toast("Reset to imported data"); };
   const ck=$("#cloudKey"),cb=$("#cloudBin");
-  if(ck){ ck.value=state.cloud.key||""; ck.onchange=()=>{ state.cloud.key=ck.value.trim(); store.set(CLOUD_KEY,state.cloud); }; }
-  if(cb){ cb.value=state.cloud.bin||""; cb.onchange=()=>{ state.cloud.bin=cb.value.trim(); store.set(CLOUD_KEY,state.cloud); }; }
-  $("#cloudPushBtn").onclick=()=>{ state.cloud.key=ck.value.trim(); state.cloud.bin=cb.value.trim(); store.set(CLOUD_KEY,state.cloud); cloudPush(false); };
-  $("#cloudPullBtn").onclick=()=>{ state.cloud.key=ck.value.trim(); state.cloud.bin=cb.value.trim(); store.set(CLOUD_KEY,state.cloud); cloudPull(); };
+  const readSyncFields=()=>{ state.sync.token=ck.value.trim();
+    state.sync.repo=cb.value.trim()||SYNC_DEFAULT_REPO; saveSyncConfig(); };
+  if(ck){ ck.value=state.sync.token||""; ck.onchange=readSyncFields; }
+  if(cb){ cb.value=state.sync.repo||SYNC_DEFAULT_REPO; cb.onchange=readSyncFields; }
+  $("#cloudPushBtn").onclick=()=>{ readSyncFields(); syncNow(true); };
+  $("#cloudPullBtn").onclick=()=>{ readSyncFields(); pullRoutine(true); };
+  initSync();
   $("#progEx").onchange=e=>{progExercise=e.target.value;drawProg();};
   $("#progMetric").querySelectorAll("button").forEach(b=>b.onclick=()=>{ progMetric=b.dataset.m;
     $("#progMetric").querySelectorAll("button").forEach(x=>x.dataset.on=x===b?"1":"0"); drawProg(); });
