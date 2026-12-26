@@ -1571,8 +1571,8 @@ async function ghRequest(spec,path,opts={}){
   if(expiry){ state.syncMeta.tokenExpiresAt=expiry; saveSyncMeta(); }
   return res;
 }
-async function ghGetFile(spec,path){
-  const res=await ghRequest(spec,"contents/"+path+"?ref="+encodeURIComponent(spec.branch));
+async function ghGetFile(spec,path,cacheBust){
+  const res=await ghRequest(spec,"contents/"+path+"?ref="+encodeURIComponent(spec.branch)+(cacheBust?"&_="+Date.now():""));
   if(res.status===404)return null;
   if(res.status===401||res.status===403)throw new Error("GitHub token rejected — check it has Contents access to "+spec.owner+"/"+spec.repo);
   if(!res.ok)throw new Error("GitHub HTTP "+res.status+" reading "+path);
@@ -1682,11 +1682,16 @@ async function syncNow(manual,attempt=0){
     }
 
     // Verify by re-reading: count + hash must match what we merged.
-    const verifyMeta=await ghGetFile(spec,"data/meta.json");
-    if(!verifyMeta||verifyMeta.data.sessionCount!==merged.sessions.length||
-       verifyMeta.data.sessionsHash!==sessionsHash){
-      throw new Error("sync verification failed — local data is untouched, will retry");
+    // GitHub can briefly serve a stale meta.json right after a write,
+    // so retry a few times before declaring verification failed.
+    let verified=false;
+    for(let v=0;v<4&&!verified;v++){
+      if(v)await new Promise(r=>setTimeout(r,1200*v));
+      const verifyMeta=await ghGetFile(spec,"data/meta.json",true);
+      verified=!!(verifyMeta&&verifyMeta.data.sessionCount===merged.sessions.length&&
+        verifyMeta.data.sessionsHash===sessionsHash);
     }
+    if(!verified)throw new Error("sync verification didn't confirm yet");
     state.syncMeta={...state.syncMeta,verified:true,dirty:false,lastSyncAt:now,
       lastVerifiedAt:now,sessionCount:merged.sessions.length,sessionsHash,
       plansRevision,plansHash:plansHash(plansResult.plans),lastError:""};

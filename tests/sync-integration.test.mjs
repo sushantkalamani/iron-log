@@ -10,7 +10,7 @@ const end = html.indexOf("// ================= Days");
 assert.ok(start >= 0 && end > start);
 const moduleCode = html.slice(start, end);
 
-function makeWorld({ localSessions, localPlans, remote = {}, failFetch = false }) {
+function makeWorld({ localSessions, localPlans, remote = {}, failFetch = false, staleMetaReads = 0 }) {
   const files = new Map(); // path -> {obj, sha}
   let shaCounter = 0;
   for (const [path, obj] of Object.entries(remote)) {
@@ -51,6 +51,12 @@ function makeWorld({ localSessions, localPlans, remote = {}, failFetch = false }
         json: async () => body,
       });
       if (method === "GET") {
+        if (path === "data/meta.json" && staleMetaReads > 0 && files.has(path)) {
+          staleMetaReads--;
+          const stale = { version: 1, years: [], sessionCount: 0, sessionsHash: "stale", plansRevision: 0, tombstones: [] };
+          return respond(200, { sha: "stale-sha",
+            content: Buffer.from(JSON.stringify(stale), "utf8").toString("base64") });
+        }
         const f = files.get(path);
         if (!f) return respond(404, { message: "Not Found" });
         return respond(200, {
@@ -192,3 +198,12 @@ await test("deleted session stays deleted after sync (tombstone)", async () => {
 });
 
 console.log(`\n${passed} integration tests passed`);
+
+await test("stale meta read after write does not fail verification", async () => {
+  const w = makeWorld({ localSessions: [sess("a", "2026-12-20")], localPlans: legsPlan(),
+    staleMetaReads: 2 });
+  await w.ctx.syncNow(true);
+  assert.equal(w.state.syncMeta.verified, true);
+  assert.match(w.statusEl.textContent, /verified/);
+});
+console.log(`\n${passed} integration tests passed (incl. stale-read)`);
