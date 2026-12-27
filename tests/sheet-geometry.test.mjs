@@ -9,8 +9,12 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 // CSS must use the visual-viewport vars, not raw dvh alone.
 assert.match(html, /\.sheet-panel\{[^}]*bottom:var\(--kb,0px\)/);
-assert.match(html, /\.sheet-panel\{[^}]*max-height:calc\(var\(--vv-h,100dvh\) - env\(safe-area-inset-top\) - 24px\)/);
+assert.match(html, /\.sheet-panel\{[^}]*max-height:calc\(var\(--vv-h,100dvh\) - max\(env\(safe-area-inset-top\), 59px\) - 24px\)/);
+assert.match(html, /placeholder="your-username\/iron-log-data"/);
+assert.doesNotMatch(html, /SYNC_DEFAULT_REPO="sushantkalamani/);
 assert.match(html, /visualViewport\.addEventListener\("resize",viewport\)/);
+assert.match(html, /placeholder="your-username\/iron-log-data"/);
+assert.doesNotMatch(html, /SYNC_DEFAULT_REPO="sushantkalamani/);
 assert.match(html, /visualViewport\.addEventListener\("scroll",viewport\)/);
 
 const H = 874, SAFE_TOP = 59, KEYBOARD = 336;

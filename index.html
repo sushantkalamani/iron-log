@@ -393,7 +393,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 .sheet[hidden]{ display:none; }
 .action-sheet{ z-index:90; }
 .sheet-scrim{ position:absolute; inset:0; background:var(--scrim); opacity:0; }
-.sheet-panel{ position:absolute; left:0; right:0; bottom:var(--kb,0px); margin:0 auto; max-width:480px; max-height:calc(var(--vv-h,100dvh) - env(safe-area-inset-top) - 24px); transition:bottom 250ms var(--ease-out), max-height 250ms var(--ease-out);
+.sheet-panel{ position:absolute; left:0; right:0; bottom:var(--kb,0px); margin:0 auto; max-width:480px; max-height:calc(var(--vv-h,100dvh) - max(env(safe-area-inset-top), 59px) - 24px); transition:bottom 250ms var(--ease-out), max-height 250ms var(--ease-out);
   display:flex; flex-direction:column; background:var(--mat-thick); -webkit-backdrop-filter:saturate(180%) blur(30px); backdrop-filter:saturate(180%) blur(30px);
   border-radius:var(--r-xl) var(--r-xl) 0 0; box-shadow:0 -8px 40px rgba(0,0,0,.45); transform:translate3d(0,100%,0); will-change:transform; padding-bottom:env(safe-area-inset-bottom); }
 .sheet.is-behind .sheet-panel{ transform:translate3d(0,0,0) scale(.94)!important; filter:brightness(.7); border-radius:var(--r-xl); transition:transform var(--dur-base) var(--ease-out), filter var(--dur-base) var(--ease-out); }
@@ -575,7 +575,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
       <h3 class="group-header">GitHub sync</h3>
       <div class="sgroup">
         <div class="sfield"><label for="cloudKey">GitHub token</label><input type="password" id="cloudKey" placeholder="Paste fine-grained token" autocomplete="off"></div>
-        <div class="sfield"><label for="cloudBin">Data repo</label><input type="text" id="cloudBin" placeholder="sushantkalamani/iron-log-data" autocomplete="off" autocapitalize="none" autocorrect="off"></div>
+        <div class="sfield"><label for="cloudBin">Data repo</label><input type="text" id="cloudBin" placeholder="your-username/iron-log-data" autocomplete="off" autocapitalize="none" autocorrect="off"></div>
         <div class="sbtnrow">
           <button type="button" class="btn btn-tinted" id="cloudPushBtn">Sync Now</button>
           <button type="button" class="btn btn-gray" id="cloudPullBtn">Pull Routine</button>
@@ -1526,7 +1526,7 @@ function mergePlans(localPlans,remoteWrapper,meta){
 }
 // === SYNC CORE END ===
 
-const SYNC_DEFAULT_REPO="sushantkalamani/iron-log-data";
+const SYNC_DEFAULT_REPO=""; // fresh installs type their own private repo; saved configs are unaffected
 let syncTimer=null, syncInFlight=false, syncQueued=false, lastSyncAttempt=0;
 
 function cloudStatus(msg,err){ const el=$("#cloudStatus"); if(!el)return; el.textContent=msg; el.style.color=err?"var(--red)":"var(--green)"; }
