@@ -393,7 +393,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 .sheet[hidden]{ display:none; }
 .action-sheet{ z-index:90; }
 .sheet-scrim{ position:absolute; inset:0; background:var(--scrim); opacity:0; }
-.sheet-panel{ position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:480px; max-height:calc(100dvh - env(safe-area-inset-top) - 12px);
+.sheet-panel{ position:absolute; left:0; right:0; bottom:var(--kb,0px); margin:0 auto; max-width:480px; max-height:calc(var(--vv-h,100dvh) - env(safe-area-inset-top) - 24px); transition:bottom 250ms var(--ease-out), max-height 250ms var(--ease-out);
   display:flex; flex-direction:column; background:var(--mat-thick); -webkit-backdrop-filter:saturate(180%) blur(30px); backdrop-filter:saturate(180%) blur(30px);
   border-radius:var(--r-xl) var(--r-xl) 0 0; box-shadow:0 -8px 40px rgba(0,0,0,.45); transform:translate3d(0,100%,0); will-change:transform; padding-bottom:env(safe-area-inset-bottom); }
 .sheet.is-behind .sheet-panel{ transform:translate3d(0,0,0) scale(.94)!important; filter:brightness(.7); border-radius:var(--r-xl); transition:transform var(--dur-base) var(--ease-out), filter var(--dur-base) var(--ease-out); }
@@ -402,7 +402,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 .sheet-header{ display:flex; align-items:center; justify-content:center; position:relative; height:48px; padding:0 16px; }
 .sheet-header h2{ margin:0; }
 .sheet-done{ position:absolute; right:8px; top:2px; }
-.sheet-content{ overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 var(--gutter) 24px; }
+.sheet-content{ overflow-y:auto; min-height:0; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 var(--gutter) 24px; }
 .sheet-content .group-header:first-child{ margin-top:8px; }
 .sgroup{ background:var(--bg-elevated-2); border-radius:var(--r-md); overflow:hidden; }
 .sfield{ padding:10px 16px; }
@@ -418,7 +418,7 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
 .srow.destructive{ color:var(--red); }
 .srow-detail{ color:var(--label-3); font-size:15px; }
 .stats-link{ margin-top:28px; background:var(--bg-elevated); }
-.action-sheet .sheet-panel{ max-width:460px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom)); border-radius:var(--r-xl); padding-bottom:0; }
+.action-sheet .sheet-panel{ max-width:460px; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom) + var(--kb,0px)); border-radius:var(--r-xl); padding-bottom:0; }
 .as-body{ text-align:center; padding:8px 20px 16px; }
 .as-body h2{ margin:0 0 4px; }
 .as-body p{ margin:0; }
@@ -460,10 +460,25 @@ svg.chart{ width:100%; height:190px; display:block; overflow:visible; touch-acti
       root.style.setProperty("--app-h",h+"px");
     }
   }
-  size();
-  window.addEventListener("resize",size);
-  window.addEventListener("orientationchange",function(){ setTimeout(size,300); });
-  window.addEventListener("pageshow",size);
+  // Sheets must fit the *visual* viewport: when the keyboard opens, iOS pans/shrinks it and a
+  // bottom-anchored full-height sheet would push its header (Done button, grab handle) under
+  // the Dynamic Island. --vv-h caps sheet height to what's visible; --kb lifts it above the keyboard.
+  function viewport(){
+    var vv=window.visualViewport;
+    if(!vv)return;
+    var layoutH=parseFloat(root.style.getPropertyValue("--app-h"))||window.innerHeight;
+    var kb=Math.max(0,layoutH-vv.height-vv.offsetTop);
+    root.style.setProperty("--vv-h",vv.height+"px");
+    root.style.setProperty("--kb",kb+"px");
+  }
+  size(); viewport();
+  window.addEventListener("resize",function(){ size(); viewport(); });
+  window.addEventListener("orientationchange",function(){ setTimeout(function(){ size(); viewport(); },300); });
+  window.addEventListener("pageshow",function(){ size(); viewport(); });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize",viewport);
+    window.visualViewport.addEventListener("scroll",viewport);
+  }
 })();
 </script>
 </head>
