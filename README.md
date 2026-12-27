@@ -20,7 +20,7 @@ A minimalist, mobile-first workout tracker that runs entirely in your browser. L
 
 ### Data
 - **Local-first storage** — everything lives in `localStorage` on your device.
-- **Optional GitHub sync** — bring a fine-grained GitHub token for a private data repo; every save syncs automatically, and routine edits committed to `data/plans.json` (e.g. by Muse) pull in on open.
+- **Optional GitHub sync** — bring your own private data repo (e.g. `your-username/iron-log-data`) and a fine-grained GitHub token limited to it; every save syncs automatically, and routine edits committed to `data/plans.json` pull in on open.
 - **Backup / restore to file** (JSON) and **export to spreadsheet** (CSV).
 
 ### Native-feeling on iPhone and Android
@@ -40,7 +40,7 @@ Open the site in a browser. On iPhone, tap Share → **Add to Home Screen**; on 
 ### Data
 
 - **Local:** stored under `ironlog:sessions:v1` and `ironlog:plans:v1` in `localStorage`.
-- **GitHub sync (optional):** open **Data & Backup** (sliders icon, top right, or the link at the bottom of Summary), paste a fine-grained GitHub token limited to the private data repo (Contents read/write only), and confirm the data repo (`owner/repo`, optionally `owner/repo@branch` for testing). First sync uploads this device's history and verifies it by re-reading; later syncs union-merge sessions by id (never replace), with tombstones for deletions. Data layout in the private repo: `data/sessions-YYYY.json`, `data/plans.json`, `data/meta.json`.
+- **GitHub sync (optional):** create a private repo for your data (e.g. `your-username/iron-log-data`) and a fine-grained GitHub token limited to that repo (Contents read/write only). Then open **Data & Backup** (sliders icon, top right, or the link at the bottom of Summary), paste the token, and enter your data repo as `owner/repo` (optionally `owner/repo@branch` for testing). The token stays on your device; nothing is shared with anyone else's repo. First sync uploads this device's history and verifies it by re-reading; later syncs union-merge sessions by id (never replace), with tombstones for deletions. Data layout in the private repo: `data/sessions-YYYY.json`, `data/plans.json`, `data/meta.json`.
 - **Editing the routine externally:** commit `data/plans.json` with `revision` bumped, `updatedAt` set, `updatedBy` noted, plan `id`s preserved, and `updatedAt` stamped on changed plans. The app pulls it on open/foreground; if the device has unsynced routine edits, per-plan timestamps merge instead of clobbering.
 
 ## Project files
@@ -58,6 +58,7 @@ Open the site in a browser. On iPhone, tap Share → **Add to Home Screen**; on 
 ```bash
 node tests/sync-core.test.mjs
 node tests/sync-integration.test.mjs
+node tests/sheet-geometry.test.mjs
 ```
 
 ## Running locally
